@@ -1,0 +1,9 @@
+[0m
+> build · Qwen4-35B-A3B-UD-IQ4_XS
+[0m◈ [0mWeb Search via Firecrawl "Linux kernel 2.0 release June 1996 SMP support milestone" 
+[0m◈ [0mWeb Search via Firecrawl "Linux kernel history milestones 0.01 release 1991 Torvalds announcement" 
+[0m◈ [0mWeb Search via Firecrawl "Linux kernel 1.0 release March 1994 significance" 
+> build · Qwen4-35B-A3B-UD-IQ4_XS
+[0m◈ [0mWeb Search via Firecrawl "Linus Torvalds created git April 2005 kernel 2.6.12 BitKeeper" 
+[0m◈ [0mWeb Search via Firecrawl "Linux kernel 3.0 July 2011 Torvalds version number reset 20th anniversary" 
+> build · Qwen4-35B-A3B-UD-IQ4_XS
