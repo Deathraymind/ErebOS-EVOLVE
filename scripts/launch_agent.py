@@ -166,6 +166,9 @@ Research report:
 {research_report}
 """
 
+    # Preserve the exact verifier input so every review is auditable.
+    (run_dir / "verifier_input.txt").write_text(verifier_task, encoding="utf-8")
+
     verifier_output_dir = launch_agent(
         name="verifier",
         model=MODEL,
