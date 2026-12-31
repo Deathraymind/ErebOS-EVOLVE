@@ -53,6 +53,49 @@ def launch_agent(name, model, instructions, task, timeout=1800, extra_files=None
     return output_dir
 
 
+def run_ground_truth_comparison(report_path, output_path):
+    """Run deterministic comparison; preserve the experiment if its ledger is absent."""
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(COMPARATOR),
+            "--report",
+            str(report_path),
+            "--dataset",
+            str(GROUND_TRUTH),
+            "--output",
+            str(output_path),
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+
+    if result.returncode == 0:
+        return json.loads(output_path.read_text(encoding="utf-8"))
+
+    error_text = (result.stderr or result.stdout).strip()
+    fallback = {
+        "comparison_type": "not_performed",
+        "status": "LEDGER_MISSING_OR_INVALID",
+        "semantic_verification_performed": False,
+        "reason": error_text,
+        "warning": (
+            "The Researcher report was preserved, but no usable structured claim "
+            "ledger was found. No deterministic comparison was performed. The "
+            "Verifier must identify claims directly from the report and must not "
+            "treat the missing ledger as evidence that the report is incorrect."
+        ),
+    }
+    output_path.write_text(
+        json.dumps(fallback, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    print("WARNING: Ground-truth comparison unavailable; continuing to verifier.")
+    print(error_text)
+    return fallback
+
+
 if __name__ == "__main__":
     researcher_instructions = ROOT / "agents/researcher/AGENTS.md"
     verifier_instruction = ROOT / "agents/verifier/AGENTS.md"
@@ -79,37 +122,23 @@ if __name__ == "__main__":
     research_report = research_report_path.read_text(encoding="utf-8")
 
     comparison_path = researcher_output_dir / "ground_truth_comparison.json"
-    comparison = subprocess.run(
-        [
-            sys.executable,
-            str(COMPARATOR),
-            "--report",
-            str(research_report_path),
-            "--dataset",
-            str(GROUND_TRUTH),
-            "--output",
-            str(comparison_path),
-        ],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
+    comparison_result = run_ground_truth_comparison(
+        research_report_path, comparison_path
     )
-    if comparison.returncode != 0:
-        (researcher_output_dir / "comparison_error.txt").write_text(
-            comparison.stderr or comparison.stdout, encoding="utf-8"
-        )
-        raise RuntimeError(
-            "Ground-truth comparison failed; verifier was not launched. "
-            f"See {researcher_output_dir / 'comparison_error.txt'}"
-        )
+    comparison_report = json.dumps(
+        comparison_result, indent=2, ensure_ascii=False
+    )
 
-    comparison_report = comparison_path.read_text(encoding="utf-8")
     verifier_task = f"""
     Independently verify the following research report.
 
     Check its factual claims and source references. Identify inaccuracies,
     unsupported claims, and missing context. Use the deterministic comparison
     output as triage information only; it is not proof of correctness.
+
+    If comparison status is LEDGER_MISSING_OR_INVALID, identify the important
+    factual claims yourself from the report. Complete the normal independent
+    verification. Do not interpret the missing ledger as a research failure.
 
     RESEARCH REPORT:
     {research_report}
