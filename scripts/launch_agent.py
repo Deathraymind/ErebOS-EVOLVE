@@ -27,10 +27,12 @@ def launch_agent(name, model, instructions, task):
 
     print(f"Launching {name}...")
 
-    result = subprocess.run(command, cwd=ROOT, text=True, timeout=1800)
+    result = subprocess.run(
+        command, cwd=ROOT, capture_output=True, text=True, timeout=1800
+    )
+    (output_dir / "output.txt").write_text(result.stdout, encoding="utf-8")
 
-    (output_dir / "output.txt").write_text(result.stdout or "", encoding="utf-8")
-
+    (output_dir / "stderr.txt").write_text(result.stderr, encoding="utf-8")
     print(f"{name} finished.")
     print("Exit code:", result.returncode)
     print("Saved to:", output_dir)
