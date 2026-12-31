@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "domain": "linux_history",
+  "facts": [
+    {
+      "id": "LINUX-001",
+      "domain": "linux_history",
+      "subject": "Linux kernel 1.0",
+      "claim": "The Linux kernel 1.0 release is dated 14 March 1994.",
+      "status": "unverified",
+      "source_ids": ["SRC-LINUX-GIT-V1"],
+      "notes": "Seed entry. Inspect the upstream tag metadata and corroborate the public release date before changing status to verified.",
+      "last_reviewed": null
+    },
+    {
+      "id": "LINUX-002",
+      "domain": "linux_history",
+      "subject": "Linux kernel 2.0",
+      "claim": "The Linux kernel 2.0 release is dated 9 June 1996.",
+      "status": "unverified",
+      "source_ids": ["SRC-LINUX-GIT-V2"],
+      "notes": "Seed entry. Inspect the upstream tag metadata and corroborate the public release date before changing status to verified.",
+      "last_reviewed": null
+    },
+    {
+      "id": "LINUX-003",
+      "domain": "linux_history",
+      "subject": "Linux kernel 3.0",
+      "claim": "The Linux kernel 3.0 release is dated 22 July 2011.",
+      "status": "unverified",
+      "source_ids": ["SRC-LINUX-GIT-V3"],
+      "notes": "Seed entry. Inspect the upstream tag metadata and corroborate the public release date before changing status to verified.",
+      "last_reviewed": null
+    },
+    {
+      "id": "LINUX-004",
+      "domain": "linux_history",
+      "subject": "Git version control system",
+      "claim": "Linus Torvalds created Git in 2005 after the Linux kernel project lost access to its previous proprietary version-control arrangement.",
+      "status": "unverified",
+      "source_ids": ["SRC-GIT-HISTORY"],
+      "notes": "Seed entry. Confirm the wording against the Git project's historical account; avoid overstating the precise licensing or commercial details.",
+      "last_reviewed": null
+    }
+  ]
+}
