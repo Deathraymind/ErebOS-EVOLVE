@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "SRC-LINUX-GIT-V1",
+      "title": "Linux kernel v1.0 tag",
+      "publisher": "Linux kernel source repository",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tag/?h=v1.0",
+      "type": "primary",
+      "scope": "The upstream v1.0 tag and its recorded tag/commit metadata.",
+      "accessed": null
+    },
+    {
+      "id": "SRC-LINUX-GIT-V2",
+      "title": "Linux kernel v2.0 tag",
+      "publisher": "Linux kernel source repository",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tag/?h=v2.0",
+      "type": "primary",
+      "scope": "The upstream v2.0 tag and its recorded tag/commit metadata.",
+      "accessed": null
+    },
+    {
+      "id": "SRC-LINUX-GIT-V3",
+      "title": "Linux kernel v3.0 tag",
+      "publisher": "Linux kernel source repository",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tag/?h=v3.0",
+      "type": "primary",
+      "scope": "The upstream v3.0 tag and its recorded tag/commit metadata.",
+      "accessed": null
+    },
+    {
+      "id": "SRC-GIT-HISTORY",
+      "title": "A Short History of Git",
+      "publisher": "Git project",
+      "url": "https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git",
+      "type": "project-documentation",
+      "scope": "The origin and early development history of Git.",
+      "accessed": null
+    }
+  ]
+}
