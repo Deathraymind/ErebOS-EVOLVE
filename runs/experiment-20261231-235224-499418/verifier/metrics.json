@@ -1,0 +1,80 @@
+{
+  "agent": "verifier",
+  "model": "claude-agent/claude-opus-4-8",
+  "started_at": "2026-12-31T23:56:30.914249+09:00",
+  "finished_at": "2026-12-31T23:59:16.037516+09:00",
+  "duration_seconds": 165.123,
+  "timeout_seconds": 3600,
+  "status": "completed",
+  "exit_code": 0,
+  "model_seconds": 161.85,
+  "tool_seconds": 3.27,
+  "effective_tokens_per_second": 78.6,
+  "tokens": {
+    "input": 14,
+    "output": 6206,
+    "reasoning": 6523,
+    "cache_read": 150879,
+    "cache_write": 29431
+  },
+  "steps": [
+    {
+      "model_seconds": 44.82,
+      "tool_seconds": 1.02,
+      "prompt_tokens_new": 2,
+      "prompt_tokens_cached": 0,
+      "generated_tokens": 3476,
+      "effective_tokens_per_second": 77.6
+    },
+    {
+      "model_seconds": 9.98,
+      "tool_seconds": 0.32,
+      "prompt_tokens_new": 2,
+      "prompt_tokens_cached": 19318,
+      "generated_tokens": 885,
+      "effective_tokens_per_second": 88.7
+    },
+    {
+      "model_seconds": 16.85,
+      "tool_seconds": 0.41,
+      "prompt_tokens_new": 2,
+      "prompt_tokens_cached": 23216,
+      "generated_tokens": 1284,
+      "effective_tokens_per_second": 76.2
+    },
+    {
+      "model_seconds": 3.41,
+      "tool_seconds": 0.5,
+      "prompt_tokens_new": 2,
+      "prompt_tokens_cached": 25699,
+      "generated_tokens": 219,
+      "effective_tokens_per_second": 64.2
+    },
+    {
+      "model_seconds": 3.03,
+      "tool_seconds": 0.18,
+      "prompt_tokens_new": 2,
+      "prompt_tokens_cached": 27059,
+      "generated_tokens": 262,
+      "effective_tokens_per_second": 86.3
+    },
+    {
+      "model_seconds": 3.0,
+      "tool_seconds": 0.84,
+      "prompt_tokens_new": 2,
+      "prompt_tokens_cached": 27317,
+      "generated_tokens": 243,
+      "effective_tokens_per_second": 81.1
+    },
+    {
+      "model_seconds": 80.76,
+      "tool_seconds": 0.0,
+      "prompt_tokens_new": 2,
+      "prompt_tokens_cached": 28270,
+      "generated_tokens": 6360,
+      "effective_tokens_per_second": 78.8
+    }
+  ],
+  "opencode_session_id": "ses_d3365bf05ffeAyjAKMXWV7lSGg",
+  "error": null
+}

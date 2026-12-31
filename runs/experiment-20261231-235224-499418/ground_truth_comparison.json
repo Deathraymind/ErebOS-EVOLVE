@@ -1,0 +1,135 @@
+{
+  "comparison_type": "identifier_and_status_matching_only",
+  "semantic_verification_performed": false,
+  "claim_count": 12,
+  "claims_with_no_reference": 7,
+  "claims_with_unknown_reference": 0,
+  "claims_using_unverified_or_nonverified_reference": 5,
+  "claims_with_verified_reference_ids": 0,
+  "unused_reference_fact_ids": [],
+  "results": [
+    {
+      "claim_id": "R1",
+      "claim": "Linux 0.01 was publicly released on 17 September 1991.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R2",
+      "claim": "Torvalds announced Linux to comp.os.minix on 25 August 1991, describing it as 'just a hobby, won't be big and professional like gnu'.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R3",
+      "claim": "The Linux kernel was relicensed under the GNU GPL in 1992 (effective February 1992), enabling community contributions.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R4",
+      "claim": "Linux kernel 1.0 was released on 14 March 1994, moving Linux out of Beta status as a base for distributions.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-001",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 1.0 release is dated 14 March 1994.",
+          "subject": "Linux kernel 1.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R5",
+      "claim": "Linux kernel 2.0 was released on 9 June 1996 with symmetric multiprocessing (SMP) support.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-002",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 2.0 release is dated 9 June 1996.",
+          "subject": "Linux kernel 2.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V2"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R6",
+      "claim": "Linux kernel 2.6 was released in December 2003, adding major scalability improvements, NPTL, ALSA, kernel preemption, and SELinux.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R7",
+      "claim": "Motivations for creating Linux included Torvalds's interest in the 386 PC, deficiencies in Minix, and the missing kernel in the GNU system.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R8",
+      "claim": "The kernel project adopted BitKeeper on 4 February 2002 and later lost the free license to use it.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-004",
+          "status": "UNVERIFIED",
+          "reference_claim": "Linus Torvalds created Git in 2005 after the Linux kernel project lost access to its previous proprietary version-control arrangement.",
+          "subject": "Git version control system",
+          "source_ids": [
+            "SRC-GIT-HISTORY"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R9",
+      "claim": "Linus Torvalds created Git in 2005 (Git era began 16 April 2005) after the kernel community lost access to BitKeeper.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-004",
+          "status": "UNVERIFIED",
+          "reference_claim": "Linus Torvalds created Git in 2005 after the Linux kernel project lost access to its previous proprietary version-control arrangement.",
+          "subject": "Git version control system",
+          "source_ids": [
+            "SRC-GIT-HISTORY"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R10",
+      "claim": "Linux 3.0 was released in 2011 as a version-numbering change marking the 20th anniversary rather than a major technical change.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-003",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 3.0 release is dated 22 July 2011.",
+          "subject": "Linux kernel 3.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V3"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R11",
+      "claim": "Linux 6.12 (2024) became the first mainline kernel with built-in real-time (PREEMPT_RT) support.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R12",
+      "claim": "Linux ran 100% of the TOP500 supercomputers by 2017.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    }
+  ],
+  "warning": "A matching verified reference ID does not prove that the report's wording, context, date interpretation, or causal explanation is correct."
+}

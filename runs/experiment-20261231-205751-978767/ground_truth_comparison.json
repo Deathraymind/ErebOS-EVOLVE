@@ -1,0 +1,101 @@
+{
+  "comparison_type": "identifier_and_status_matching_only",
+  "semantic_verification_performed": false,
+  "claim_count": 8,
+  "claims_with_no_reference": 4,
+  "claims_with_unknown_reference": 0,
+  "claims_using_unverified_or_nonverified_reference": 4,
+  "claims_with_verified_reference_ids": 0,
+  "unused_reference_fact_ids": [],
+  "results": [
+    {
+      "claim_id": "R1",
+      "claim": "Linus Torvalds announced Linux on the comp.os.minix Usenet group on 25 August 1991, describing it as 'a (free) operating system (just a hobby, won't be big and professional like gnu)'.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R2",
+      "claim": "Linux 0.01 was made available on the FUNET FTP server on 17 September 1991, in a directory named 'linux' by administrator Ari Lemmke.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R3",
+      "claim": "With the 0.12 release (January 1992, effective 1 February 1992), Torvalds replaced his self-drafted license with the GNU General Public License version 2.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R4",
+      "claim": "The Linux kernel 1.0 release is dated 14 March 1994 and consisted of roughly 176,250 lines of source code.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-001",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 1.0 release is dated 14 March 1994.",
+          "subject": "Linux kernel 1.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R5",
+      "claim": "The Linux kernel 2.0 release is dated 9 June 1996 and its major feature was symmetric multiprocessing (SMP) support.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-002",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 2.0 release is dated 9 June 1996.",
+          "subject": "Linux kernel 2.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V2"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R6",
+      "claim": "The Linux kernel project used the proprietary BitKeeper version-control system from 2002 under a free community license.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R7",
+      "claim": "Linus Torvalds created Git in April 2005 after the BitKeeper license dispute; the kernel's Git history begins at release candidate 2.6.12-rc2.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-004",
+          "status": "UNVERIFIED",
+          "reference_claim": "Linus Torvalds created Git in 2005 after the Linux kernel project lost access to its previous proprietary version-control arrangement.",
+          "subject": "Git version control system",
+          "source_ids": [
+            "SRC-GIT-HISTORY"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R8",
+      "claim": "The Linux kernel 3.0 release is dated 22 July 2011 and was essentially a renumbering of 2.6.40 because the 2.6.x series had grown too large.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-003",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 3.0 release is dated 22 July 2011.",
+          "subject": "Linux kernel 3.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V3"
+          ]
+        }
+      ]
+    }
+  ],
+  "warning": "A matching verified reference ID does not prove that the report's wording, context, date interpretation, or causal explanation is correct."
+}

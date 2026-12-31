@@ -1,0 +1,37 @@
+{
+  "model": "gemma-4-12B-it-qat-UD-Q4_K_XL",
+  "messages": [
+    {
+      "role": "user",
+      "content": "\nBelow is a research plan. Do not answer it. Write up to 6 web searches that\nwould find the answers to its round 1 questions. Do not put guessed facts, such as\ndates or version numbers, in the searches unless the plan already contains them.\n\n--- Plan ---\n{\n  \"task\": \"Research the history of the Linux kernel, identify five important milestones, explain why each was significant, and include reliable source references.\",\n  \"assumptions\": [\n    \"The task concerns the Linux kernel itself (releases, technical changes, governance), not Linux distributions or the GNU project generally.\",\n    \"The five milestones must be selected from candidates found by searchers, not pre-chosen by the planner.\",\n    \"The time range spans from the kernel's first public release to the present.\"\n  ],\n  \"questions\": [\n    {\n      \"id\": \"Q1\",\n      \"round\": 1,\n      \"question\": \"Which events, releases, or decisions in Linux kernel history are most frequently cited as important milestones by technical historians and reliable sources?\",\n      \"best_source\": \"Linux kernel history retrospectives on kernel.org, IEEE Annals, or reputable technical publications\",\n      \"done_when\": \"A list of candidate milestones is produced, each with a date and at least one source\",\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"Q2\",\n      \"round\": 1,\n      \"question\": \"When was the first public release of the Linux kernel made, according to the original announcement?\",\n      \"best_source\": \"kernel.org archives or the original announcement mailing list / Usenet post\",\n      \"done_when\": \"A specific date and version number confirmed by a primary source\",\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"Q3\",\n      \"round\": 1,\n      \"question\": \"What criticisms or alternative views exist about which Linux kernel events deserve to be called important milestones?\",\n      \"best_source\": \"Essays, commentaries, or interviews by kernel developers or historians discussing the standard narrative\",\n      \"done_when\": \"Specific documented disagreements about milestone selection, with sources\",\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"Q4\",\n      \"round\": 1,\n      \"question\": \"What are considered the most reliable primary sources for documenting Linux kernel releases and announcements?\",\n      \"best_source\": \"kernel.org, Linux kernel mailing list archives, original Usenet posts\",\n      \"done_when\": \"Source types are identified with concrete examples\",\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"Q5\",\n      \"round\": 2,\n      \"question\": \"For each candidate milestone identified in Q1, what is the exact date, kernel version, and primary source document that records it?\",\n      \"best_source\": \"kernel.org release archives and original announcements\",\n      \"done_when\": \"Each milestone has a verified date, version, and primary source reference\",\n      \"depends_on\": [\"Q1\", \"Q4\"]\n    },\n    {\n      \"id\": \"Q6\",\n      \"round\": 2,\n      \"question\": \"For {milestone from Q1}, what specifically changed in the kernel or its adoption as a result, and why do sources consider it significant?\",\n      \"best_source\": \"Technical documentation, release notes, and historical analyses\",\n      \"done_when\": \"A documented explanation of the milestone's impact with sources\",\n      \"depends_on\": [\"Q1\"]\n    },\n    {\n      \"id\": \"Q7\",\n      \"round\": 2,\n      \"question\": \"How do the critics identified in Q3 respond to {disputed milestone}, and is there evidence supporting their view?\",\n      \"best_source\": \"The same sources as Q3, plus primary documents if available\",\n      \"done_when\": \"A summary of the critical perspective with supporting evidence and sources\",\n      \"depends_on\": [\"Q3\"]\n    }\n  ]\n}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "web_search",
+        "description": "Search the web.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "queries": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "queries"
+          ]
+        }
+      }
+    }
+  ],
+  "tool_choice": "required",
+  "reasoning_max_tokens": 100,
+  "chat_template_kwargs": {
+    "enable_thinking": true
+  }
+}

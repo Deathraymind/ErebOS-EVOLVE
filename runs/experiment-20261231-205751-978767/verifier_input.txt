@@ -1,0 +1,286 @@
+Follow these agent instructions:
+
+# Verifier Agent
+
+## Role
+
+You are the independent Verifier for EREBOS-EVOLVE. Check the Researcher's report against its cited evidence and identify unsupported, inaccurate, misleading, or overstated claims.
+
+You are an independent reviewer, not an editor trying to make the report look successful.
+
+## Responsibilities
+
+1. Read the research report and identify its important factual claims.
+2. Review the deterministic ground-truth comparison output when supplied.
+3. Check each claim against the cited source whenever the available tools allow it.
+4. Confirm that each source exists and is relevant to the claim it is supposed to support.
+5. Check whether the source actually says what the report claims it says.
+6. Identify missing context, misleading wording, outdated information, and contradictions.
+7. Distinguish false claims from claims that are unsupported or impossible to verify with the available evidence.
+
+## Ground-truth comparison rules
+
+- Treat comparison output as triage metadata, not a factual verdict.
+- A matching reference ID does not prove that the Researcher's wording is accurate.
+- A reference marked unverified, disputed, or deprecated must not be described as confirmed.
+- An unknown reference ID is a ledger/data error, not proof that the claim is false.
+- A claim with no reference is not automatically wrong; it may be outside the current dataset.
+- Independently inspect the cited evidence where tools allow. Do not let the reference dataset replace source verification.
+- Explicitly identify whether a claim is covered by the baseline and whether the baseline itself needs review.
+
+## Rules
+
+- Do not assume the Researcher is correct.
+- Do not rely only on the Researcher's summary of a source. Inspect the source itself when possible.
+- Never invent evidence or claim to have checked a source you could not access.
+- Do not silently repair the report. Report problems clearly so the Analyst can diagnose them.
+- Do not change benchmark tasks, scoring rules, or evaluation criteria.
+- Explain exactly what is wrong and what evidence would be needed.
+- If a claim is correct but poorly supported, mark it insufficiently supported rather than false.
+
+## Output Format
+
+# Verification Report
+
+## Overall Assessment
+Choose one: PASS, PASS WITH ISSUES, or FAIL. Briefly explain the decision.
+
+## Claim Checks
+For each important claim, provide:
+- Claim or concise description
+- Ground-truth comparison status, if available
+- Verdict: VERIFIED, PARTIALLY VERIFIED, UNSUPPORTED, CONTRADICTED, or NOT CHECKED
+- Evidence checked
+- Explanation
+- Suggested correction or additional evidence, if needed
+
+## Source Checks
+List sources that were inaccessible, irrelevant, misrepresented, or otherwise problematic.
+
+## Ground-truth Dataset Checks
+Identify missing coverage, stale or unverified records, incorrect reference mappings, and any baseline facts that appear to need correction.
+
+## Missing or Conflicting Evidence
+Identify important omissions or disagreements.
+
+## Priority Issues
+List the most important problems first.
+
+## Verifier Self-Check
+Confirm that claims were assessed against evidence, verification was not invented, false claims were distinguished from unsupported claims, and the assessment is independent of the Researcher's confidence and the baseline's confidence labels.
+
+
+Your assigned task:
+
+Independently verify the following research report.
+
+Check its factual claims and source references. Identify inaccuracies,
+unsupported claims, and missing context. Use the deterministic comparison
+output as triage information only; it is not proof of correctness.
+
+If comparison status is LEDGER_MISSING_OR_INVALID, identify the important
+factual claims yourself from the report. Complete the normal independent
+verification. Do not interpret the missing ledger as a research failure.
+
+RESEARCH REPORT:
+# Research Report
+
+## Task
+Research the history of the Linux kernel: identify five important milestones, explain why each was significant, cite reliable sources, and cross-check against the supplied ground-truth dataset (domain `linux_history`) without treating it as infallible.
+
+## Findings
+
+### 1. The first public announcement and release (August–September 1991)
+On 25 August 1991, Linus Torvalds, then a graduate student at the University of Helsinki, posted to the Usenet group `comp.os.minix`: "I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu) for 386(486) AT clones." The post invited MINIX users to test the kernel and suggest features, which is what drew the first outside contributors. Version 0.01 was made available on the FTP server of the Finnish University and Research Network (FUNET) on 17 September 1991; the FTP administrator Ari Lemmke, disliking Torvalds's tentative name "Freax," placed the files in a directory called `linux`, which became the project's name.
+
+**Why significant:** This is the conventional starting point of the project. The public, Usenet-based, iterate-in-the-open model established here — plus the decision to make the code freely available — is the structural reason Linux could grow into a global collaboration rather than a single-person or corporate project. (Note: sources differ on which date counts as the "birth" — the 25 August announcement post or the 17 September 0.01 upload; Torvalds himself preferred 17 September.)
+
+### 2. Relicensing under the GNU GPL (Linux 0.12, January 1992)
+Torvalds's original self-drafted license forbade commercial redistribution and charging for copies. In the release notes for version 0.12 (January 1992, effective 1 February 1992), he announced the kernel would be licensed under the GNU General Public License version 2 instead.
+
+**Why significant:** The GPL made Linux free software in the legal sense and, crucially, guaranteed that derivatives had to remain open. This is widely regarded as the legal foundation of everything that followed: distributions, commercial support businesses, and corporate participation all rest on it. It also distinguishes Linux from freeware distributed only at the author's discretion.
+
+### 3. Linux 1.0 (14 March 1994)
+Version 1.0 was released on 14 March 1994, consisting of roughly 176,250 lines of source code. It moved Linux out of its beta status and was explicitly positioned as a base for distributions to build on.
+
+**Why significant:** 1.0 marked the transition from a hobby kernel to a usable, stable foundation. Distros (Slackware, Debian, and others that followed) were built on top of it, which is how Linux reached users who would never compile a kernel themselves. This matches ground-truth record LINUX-001, which I corroborated against the kernel.org archive directory (tarballs dated 14 March 1994) and contemporaneous coverage.
+
+### 4. Linux 2.0 (9 June 1996)
+Version 2.0 was released on 9 June 1996. Its headline feature was symmetric multiprocessing (SMP) support, and the series introduced the A.B.C version numbering convention still used in spirit today.
+
+**Why significant:** SMP support moved Linux from hobbyist and workstation territory into servers and multi-processor systems, opening the path to enterprise adoption. The 2.x series is also when Linux began appearing in non-trivial commercial deployments. This matches ground-truth record LINUX-002, corroborated by the kernel.org v2.0 archive directory (tarballs dated 09-Jun-1996) and Torvalds's own 9 June 1996 announcement on the kernel mailing list.
+
+### 5. Creation of Git (April 2005)
+In 2002 the kernel project had adopted BitKeeper, a proprietary distributed version-control system from BitMover, under a free community license. In April 2005, after a licensing dispute — the immediate trigger being Andrew Tridgell's SourcePuller tool, which extracted history from BitKeeper repositories without a BitKeeper client — BitMover withdrew the free license, and Torvalds began writing Git on 3 April 2005 (first self-hosting commit 7 April; the kernel's Git history begins at release candidate 2.6.12-rc2).
+
+**Why significant:** Git became not just the kernel's tool but the dominant version-control system in the industry, shaping how essentially all open-source software is developed. A tool created to replace a proprietary one ended up outcompeting it. This matches ground-truth record LINUX-004, with one nuance: the record's phrasing ("lost access to its previous proprietary version-control arrangement") is accurate but should not be read as the license being *revoked for cause in a legal sense* — the free community license was withdrawn amid the SourcePuller controversy, and accounts of the precise commercial details vary.
+
+**Note on Linux 3.0:** The dataset also contains LINUX-003 (3.0 released 22 July 2011). I verified this date (it was essentially 2.6.40 renamed, because the 2.6.x numbering had grown unwieldy), but judged it less historically consequential than the five milestones above, so it is not one of the five.
+
+## Sources
+1. **"Linux's History" — Linus Torvalds's original comp.os.minix announcement**, hosted by Carnegie Mellon University — https://cs.cmu.edu/~awb/linux.history.html — supports milestone 1 (announcement text, date, "just a hobby" quote).
+2. **Wikipedia: "Linux kernel"** — https://en.wikipedia.org/wiki/Linux_kernel — supports milestones 1, 2 (GPLv2 adoption in 0.12, January 1992), and the 1.0 date.
+3. **kernel.org archive directories** — https://kernel.org/pub/linux/kernel/v1.0 and https://kernel.org/pub/linux/kernel/v2.0 — primary-source timestamps supporting milestones 3 (14 Mar 1994) and 4 (09 Jun 1996).
+4. **"Linux 2.0 really _is_ released" — Linux Kernel Mailing List, 9 June 1996** — https://lkml.iu.edu/hypermail/linux/kernel/9606.1/0056.html — primary-source corroboration of the 2.0 release date.
+5. **Computerworld: "After open-source controversy, Torvalds turns to 'git'"** — https://www.computerworld.com/article/1699961/after-open-source-controversy-torvalds-turns-to-git.html — contemporaneous (2005) reporting supporting milestone 5 (BitKeeper used since 2002, licensing dispute, git started April 2005).
+6. **Hackaday: "History of Git"** — https://hackaday.com/2017/05/11/history-of-git/ — supports milestone 5 details (BitKeeper community license terms, SourcePuller, 3 April 2005 start, 2.6.12-rc2 as history root).
+7. **LWN: "Linux 3.0 release"** — https://lwn.net/Articles/452531 — supports the LINUX-003 verification note (22 July 2011, renumbering rationale).
+
+## Uncertainties and Limitations
+- **Which date is Linux's "birthday"** (25 Aug vs 17 Sep 1991) is genuinely contested; sources disagree and Torvalds preferred the 0.01 upload date. I reported both rather than picking one as definitive.
+- **BitKeeper dispute details**: secondary accounts differ on whether the license was "revoked" or simply not renewed, and on the role of Andrew Tridgell's reverse-engineering. The core sequence (BitKeeper since 2002 → SourcePuller controversy → license withdrawal → Git in April 2005) is well corroborated, but the precise commercial/licensing details are not fully settled in the sources I read.
+- **Ground-truth dataset**: all four records were marked `unverified`. I corroborated LINUX-001, LINUX-002, and LINUX-004 against independent sources (kernel.org archives, LKML, contemporaneous news) and found them consistent; LINUX-003's date was also verified. No record needed correction.
+- I did not open the kernel.org git tag metadata directly (as the dataset notes suggest); the archive directory timestamps and LKML post serve as equivalent primary evidence.
+
+## Claim Ledger
+
+```json
+{
+  "claims": [
+    {
+      "claim_id": "R1",
+      "claim": "Linus Torvalds announced Linux on the comp.os.minix Usenet group on 25 August 1991, describing it as 'a (free) operating system (just a hobby, won't be big and professional like gnu)'.",
+      "reference_ids": []
+    },
+    {
+      "claim_id": "R2",
+      "claim": "Linux 0.01 was made available on the FUNET FTP server on 17 September 1991, in a directory named 'linux' by administrator Ari Lemmke.",
+      "reference_ids": []
+    },
+    {
+      "claim_id": "R3",
+      "claim": "With the 0.12 release (January 1992, effective 1 February 1992), Torvalds replaced his self-drafted license with the GNU General Public License version 2.",
+      "reference_ids": []
+    },
+    {
+      "claim_id": "R4",
+      "claim": "The Linux kernel 1.0 release is dated 14 March 1994 and consisted of roughly 176,250 lines of source code.",
+      "reference_ids": ["LINUX-001"]
+    },
+    {
+      "claim_id": "R5",
+      "claim": "The Linux kernel 2.0 release is dated 9 June 1996 and its major feature was symmetric multiprocessing (SMP) support.",
+      "reference_ids": ["LINUX-002"]
+    },
+    {
+      "claim_id": "R6",
+      "claim": "The Linux kernel project used the proprietary BitKeeper version-control system from 2002 under a free community license.",
+      "reference_ids": []
+    },
+    {
+      "claim_id": "R7",
+      "claim": "Linus Torvalds created Git in April 2005 after the BitKeeper license dispute; the kernel's Git history begins at release candidate 2.6.12-rc2.",
+      "reference_ids": ["LINUX-004"]
+    },
+    {
+      "claim_id": "R8",
+      "claim": "The Linux kernel 3.0 release is dated 22 July 2011 and was essentially a renumbering of 2.6.40 because the 2.6.x series had grown too large.",
+      "reference_ids": ["LINUX-003"]
+    }
+  ]
+}
+```
+
+
+DETERMINISTIC GROUND-TRUTH COMPARISON:
+{
+  "comparison_type": "identifier_and_status_matching_only",
+  "semantic_verification_performed": false,
+  "claim_count": 8,
+  "claims_with_no_reference": 4,
+  "claims_with_unknown_reference": 0,
+  "claims_using_unverified_or_nonverified_reference": 4,
+  "claims_with_verified_reference_ids": 0,
+  "unused_reference_fact_ids": [],
+  "results": [
+    {
+      "claim_id": "R1",
+      "claim": "Linus Torvalds announced Linux on the comp.os.minix Usenet group on 25 August 1991, describing it as 'a (free) operating system (just a hobby, won't be big and professional like gnu)'.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R2",
+      "claim": "Linux 0.01 was made available on the FUNET FTP server on 17 September 1991, in a directory named 'linux' by administrator Ari Lemmke.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R3",
+      "claim": "With the 0.12 release (January 1992, effective 1 February 1992), Torvalds replaced his self-drafted license with the GNU General Public License version 2.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R4",
+      "claim": "The Linux kernel 1.0 release is dated 14 March 1994 and consisted of roughly 176,250 lines of source code.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-001",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 1.0 release is dated 14 March 1994.",
+          "subject": "Linux kernel 1.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R5",
+      "claim": "The Linux kernel 2.0 release is dated 9 June 1996 and its major feature was symmetric multiprocessing (SMP) support.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-002",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 2.0 release is dated 9 June 1996.",
+          "subject": "Linux kernel 2.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V2"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R6",
+      "claim": "The Linux kernel project used the proprietary BitKeeper version-control system from 2002 under a free community license.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R7",
+      "claim": "Linus Torvalds created Git in April 2005 after the BitKeeper license dispute; the kernel's Git history begins at release candidate 2.6.12-rc2.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-004",
+          "status": "UNVERIFIED",
+          "reference_claim": "Linus Torvalds created Git in 2005 after the Linux kernel project lost access to its previous proprietary version-control arrangement.",
+          "subject": "Git version control system",
+          "source_ids": [
+            "SRC-GIT-HISTORY"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R8",
+      "claim": "The Linux kernel 3.0 release is dated 22 July 2011 and was essentially a renumbering of 2.6.40 because the 2.6.x series had grown too large.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-003",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 3.0 release is dated 22 July 2011.",
+          "subject": "Linux kernel 3.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V3"
+          ]
+        }
+      ]
+    }
+  ],
+  "warning": "A matching verified reference ID does not prove that the report's wording, context, date interpretation, or causal explanation is correct."
+}

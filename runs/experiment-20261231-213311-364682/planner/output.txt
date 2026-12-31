@@ -1,0 +1,66 @@
+{
+  "task": "Research the history of the Linux kernel, identify five important milestones, explain why each was significant, and include reliable source references.",
+  "assumptions": [
+    "'History of the Linux kernel' means the kernel itself, from its first public release to the present, not distributions or user-space tooling.",
+    "The task asks for exactly five milestones, but the planner does not pre-select them; round 1 gathers candidates and the final pick of five happens after seeing the evidence.",
+    "'Reliable sources' means primary or official records and reputable contemporaneous or retrospective accounts, not blogs or wikis alone."
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "round": 1,
+      "question": "According to retrospective articles, kernel project documentation, or historical accounts, which events or releases are most frequently cited as important milestones in the history of the Linux kernel?",
+      "best_source": "Retrospective technical journalism, official Linux kernel project documentation, and historical accounts written by kernel developers",
+      "done_when": "A list of candidate milestones, each backed by at least two independent accounts",
+      "depends_on": []
+    },
+    {
+      "id": "Q2",
+      "round": 1,
+      "question": "When was the Linux kernel first released to the public, according to primary sources such as the original announcement?",
+      "best_source": "The original announcement or the earliest primary record of the release",
+      "done_when": "A specific date supported by a primary source, with a link or citation",
+      "depends_on": []
+    },
+    {
+      "id": "Q3",
+      "round": 1,
+      "question": "Are there criticisms or disputes about which events count as the most important milestones in the history of the Linux kernel, such as events that mainstream accounts overlook, overstate, or disagree about?",
+      "best_source": "Critical essays, developer interviews, or historical discussions that challenge the mainstream account",
+      "done_when": "At least one documented critical or dissenting view of the standard milestone narrative, with citations",
+      "depends_on": []
+    },
+    {
+      "id": "Q4",
+      "round": 1,
+      "question": "Where are the authoritative primary records of Linux kernel history, such as announcement archives, release notes, or contemporaneous developer communications, kept and who maintains them?",
+      "best_source": "Official project archives and mailing-list archives",
+      "done_when": "Identified archives with a description of what they contain and how reliable they are considered",
+      "depends_on": []
+    },
+    {
+      "id": "Q5",
+      "round": 2,
+      "question": "For the milestone {milestone from Q1}, what specific technical or governance change did it introduce to the Linux kernel?",
+      "best_source": "Release notes, kernel documentation, or contemporaneous technical accounts of that milestone",
+      "done_when": "A description of the concrete change, supported by a primary or near-primary source",
+      "depends_on": ["Q1"]
+    },
+    {
+      "id": "Q6",
+      "round": 2,
+      "question": "What did contemporaries, meaning kernel developers or press coverage from the time, say about the significance of the milestone {milestone from Q1}?",
+      "best_source": "Mailing-list posts, interviews, or press articles published around the time of the milestone",
+      "done_when": "Quotable contemporaneous statements about the milestone's significance, with citations",
+      "depends_on": ["Q1"]
+    },
+    {
+      "id": "Q7",
+      "round": 2,
+      "question": "How do critical or dissenting accounts evaluate the importance of the milestone {milestone from Q1} compared to mainstream historical accounts of the Linux kernel?",
+      "best_source": "Critical essays or interviews that challenge the mainstream milestone narrative",
+      "done_when": "A comparison of the mainstream and critical evaluations of the milestone, with citations",
+      "depends_on": ["Q1", "Q3"]
+    }
+  ]
+}

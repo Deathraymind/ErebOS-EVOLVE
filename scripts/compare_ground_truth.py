@@ -18,16 +18,21 @@ DEFAULT_DATASET = ROOT / "knowledge/ground_truth/linux_history.json"
 
 
 def load_claim_ledger(report_text: str) -> list[dict[str, Any]]:
-    blocks = re.findall(r"```json\s*(.*?)\s*```", report_text, re.DOTALL | re.IGNORECASE)
-    for block in reversed(blocks):
-        try:
-            payload = json.loads(block)
-        except json.JSONDecodeError:
-            continue
-        claims = payload.get("claims") if isinstance(payload, dict) else None
-        if isinstance(claims, list):
-            return [item for item in claims if isinstance(item, dict)]
-    raise ValueError("No valid fenced JSON claim ledger found (expected an object with a 'claims' array).")
+    """Find the last JSON object with a 'claims' array, fenced or not."""
+    # Second pass drops trailing commas, a common small-model mistake.
+    for text in (report_text, re.sub(r",(\s*[}\]])", r"\1", report_text)):
+        decoder = json.JSONDecoder()
+        for match in reversed(list(re.finditer(r"\{", text))):
+            try:
+                payload, _ = decoder.raw_decode(text, match.start())
+            except json.JSONDecodeError:
+                continue
+            claims = payload.get("claims")
+            if isinstance(claims, list):
+                usable = [item for item in claims if isinstance(item, dict)]
+                if usable:
+                    return usable
+    raise ValueError("No valid JSON claim ledger found (expected an object with a non-empty 'claims' array).")
 
 
 def compare_claims(claims: list[dict[str, Any]], dataset: dict[str, Any]) -> dict[str, Any]:

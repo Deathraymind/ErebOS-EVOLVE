@@ -1,0 +1,38 @@
+The search results provide a wealth of information regarding the history of the Linux kernel, including specific dates, versions, and the significance of various milestones. I have enough information to answer the first round of questions.
+
+### Summary of Findings for Round 1:
+
+**Q1: Frequently Cited Milestones**
+- **Linux 1.0 (March 14, 1994):** Cited as the first "production-ready" stable release, moving the project out of "Beta" status [E6, E13, E15].
+- **Linux 2.0 (June 9, 1996):** Significant for introducing Symmetric Multiprocessing (SMP) support and multi-core processor execution [E1, E2, E13].
+- **Linux 2.6.0 (December 17, 2003):** Known as the "Golden Enterprise Era," it introduced the $O(1)$ scheduler, preemptible kernel mode, and `epoll()` [E2, E13]. It laid the groundwork for the modern development model [E11].
+- **Git Creation (2005):** Created by Linus Torvalds specifically to manage the growing complexity of the Linux kernel development [E13, E16].
+- **Linux 3.0 (July 22, 2011):** A significant renumbering to simplify the cadence and mark the project's 20th anniversary [E2, E13, E16].
+
+**Q2: First Public Release**
+- **Version 0.01:** Released on **September 17, 1991** [E5, E8, E15]. It was a "token gesture" uploaded to an FTP server without a formal announcement [E15].
+- **Version 0.02:** The first **officially announced** release, on **October 5, 1991** [E3, E5, E12, E15]. It included Bash, GCC, and GNU make [E15].
+
+**Q3: Criticisms and Alternative Views**
+- **Tanenbaum Debate (1992):** Andrew Tanenbaum famously argued that the monolithic kernel design was "obsolete" compared to microkernels [E7, E8, E13].
+- **"Fake History" Critique:** Some argue that the narrative often ignores the history of operating systems before Torvalds' 1991 announcement, favoring a "fake version of history" where he single-handedly started an OS in 1991 [E9].
+- **Benevolent Dictatorship:** Criticism of Torvalds' centralized control over the kernel's merge process, which some argue prioritizes personal standards over collaborative input [E7].
+
+**Q4: Reliable Primary Sources**
+- **kernel.org:** The official repository for mainline, stable, and long-term releases [E10, E11].
+- **Linux Kernel Mailing List (LKML):** The primary archive for development discussions [E14].
+- **LWN.net:** Provides detailed, in-depth reporting on kernel development and merge windows [E10, E12].
+- **Phoronix:** A fast news site for new features and hardware support [E10, E12].
+
+I will now proceed to the next step of the plan.
+
+### Claim Ledger
+
+| Claim | Status | Source |
+| :--- | :--- | :--- |
+| Linux kernel 1.0 release is dated 14 March 1994. | Verified | [E6, E13, E15] |
+| Linux kernel 2.0 release is dated 9 June 1996. | Verified | [E1, E2, E13] |
+| Linux kernel 3.0 release is dated 22 July 2011. | Verified | [E2, E13, E16] |
+| Linus Torvalds created Git in 2005 after the Linux kernel project lost access to its previous proprietary version-control arrangement. | Verified | [E13, E16] |
+| Linux kernel 0.01 was released on September 17, 1991. | Verified | [E5, E8, E15] |
+| Linux kernel 0.02 was the first officially announced release on October 5, 1991. | Verified | [E3, E5, E12, E15] |

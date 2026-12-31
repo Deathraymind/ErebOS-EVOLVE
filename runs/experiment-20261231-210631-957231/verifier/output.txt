@@ -1,0 +1,127 @@
+I'll independently verify this report by fetching the cited sources where possible. Let me start with the key primary sources.
+
+Strong verification so far. Let me verify the remaining sources: the googlesource tags, the GitHub git first commit, the Pro Git text, and the 2.0 announcement archives.
+
+Nearly everything confirms. Let me verify two remaining details: the Pro Git quote text, the full 2.0 announcement date header (the report cites "Sat, 09 Jun 1996" — I want to check the day of week), and the LWN BitKeeper "two weeks" claim.
+
+Let me confirm the R7 quote (the "version number jump" line and the SMP/multi-arch headline) in the actual 2.0 announcement body.
+
+I have verified the core claims against primary sources. Here's my independent verification.
+
+# Verification Report
+
+## Overall Assessment
+
+**PASS WITH ISSUES.** The report's five milestones and their key dates are strongly corroborated by primary and official sources that I independently fetched: the LWN reproduction of the 1991 announcement, kernel.org's RELNOTES-0.12, kernel.org's v1.0 and v2.0 release directories, the kernel.googlesource.com v1.0 and v3.0 tag metadata, the git/git first-commit record via the GitHub API, the Pro Git book, the LKML 2.0 announcement, and the BLU/c.o.l.a 2.0 announcement. Quotations I could reach are accurate.
+
+Two substantive issues keep this from a clean PASS: (1) one quantitative claim ("within two weeks") contradicts its own cited source, which says *fifteen days*; and (2) the report characterizes ground-truth record LINUX-003 as "incorrect (or at least misleading)," but the dataset's "22 July 2011" is actually correct in UTC, so the report overstates a defensible dataset entry as an error. A couple of claims rest on sources I could not independently fetch.
+
+The deterministic comparison returned all four referenced records as UNVERIFIED and seven claims with no reference. That is triage metadata only; I did not treat UNVERIFIED as "false" and performed independent source checks throughout.
+
+## Claim Checks
+
+**R1 — 1991 comp.os.minix announcement (25 Aug 1991, "just a hobby…")**
+- Comparison status: NO_REFERENCE
+- Verdict: **VERIFIED**
+- Evidence: Fetched https://lwn.net/2001/0823/a/lt-announcement.php3 (HTTP 200). Header "Date: 25 Aug 91 20:57:08 GMT", from torvalds@klaava.Helsinki.FI, newsgroup comp.os.minix. Body contains verbatim: "I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu) for 386(486) AT clones."
+- Explanation: Exact match of date, venue, and quote.
+
+**R2 — 0.01 (Sept 1991, Funet FTP); 0.02 (5 Oct 1991) first announced usable**
+- Comparison status: NO_REFERENCE
+- Verdict: **PARTIALLY VERIFIED (source not independently fetched)**
+- Evidence: The cited source (Torvalds' "LINUX's History", July 1992) was not fetched during my check. The v1.0 tag message independently confirms ftp.funet.fi as a kernel distribution site, supporting the Funet detail.
+- Explanation: The dates are consistent with well-established history (0.02's "Do you pine for the nice days of minix" post is dated 5 Oct 1991), but I did not open the specific retrospective, so I cannot confirm the exact wording "first version he announced as usable."
+- Suggested evidence: Fetch the Funet-hosted "LINUX's History" text or the 0.02 announcement to confirm.
+
+**R3 — 0.12 release notes: GPL change effective 1 Feb 1992**
+- Comparison status: NO_REFERENCE
+- Verdict: **VERIFIED**
+- Evidence: Fetched https://www.kernel.org/pub/linux/kernel/Historic/old-versions/RELNOTES-0.12 (HTTP 200). Verbatim: "The Linux copyright will change: I've had a couple of requests to make it compatible with the GNU copyleft, removing the 'you may not distribute it for money' condition… The GNU copyleft takes effect as of the first of February."
+- Explanation: Matches the quote, the "removes the ban on distribution for a fee" characterization, and the 1 Feb 1992 effective date. The separate 0.01-license wording ("not even 'handling' costs") and "0.95 first GPL release" were not independently fetched but are minor and historically standard.
+
+**R4 — Linux 1.0 dated 14 March 1994 (tag 14 Mar 12:51:16 +0000; tarball 13 Mar)**
+- Comparison status: REFERENCE_NOT_VERIFIED (LINUX-001, UNVERIFIED)
+- Verdict: **VERIFIED**
+- Evidence: Googlesource v1.0 tag JSON — author "Linus Torvalds … Mon Mar 14 12:51:16 1994 +0000". kernel.org v1.0 directory — linux-1.0.tar.gz dated 13-Mar-1994. Both as the report states.
+- Explanation: Independently confirmed despite the baseline record being flagged UNVERIFIED. The one-day tarball/tag spread is real and correctly flagged by the report.
+
+**R5 — 1.0: no new major features vs pl15, lots of bugfixes; "A better UNIX than Windows NT"**
+- Comparison status: NO_REFERENCE
+- Verdict: **VERIFIED**
+- Evidence: v1.0 tag commit message: "Linux 1.0---A better UNIX than Windows NT … This release has no new major features compared to the pl15 kernels, but contains lots and lots of bugfixes."
+- Explanation: Exact match.
+
+**R6 — Linux 2.0 dated 9 June 1996**
+- Comparison status: REFERENCE_NOT_VERIFIED (LINUX-002, UNVERIFIED)
+- Verdict: **VERIFIED**
+- Evidence: kernel.org v2.0 directory — linux-2.0.tar.gz dated 09-Jun-1996. LKML hypermail 9606/0720 — "Linux 2.0 really _is_ released..", Sun, 9 Jun 1996. BLU c.o.l.a archive — Torvalds' "Linux v2.0 released" post header "Date: Sat, 09 Jun 1996 21:29:02 GMT".
+- Explanation: Date independently confirmed three ways. Note: 9 June 1996 was actually a **Sunday**, yet the original Usenet header reads "Sat, 09 Jun 1996." The report quoted the header verbatim and did not independently assert "Saturday," so this is a source artifact, not a researcher error — but it is worth noting that the report's cited "Sat" string is internally inconsistent with the calendar.
+
+**R7 — 2.0 headline changes: multi-arch (x86 + Digital Alpha) and SMP; cited as reason for version jump**
+- Comparison status: NO_REFERENCE
+- Verdict: **VERIFIED (substance); exact "version number jump" quote not located**
+- Evidence: BLU c.o.l.a announcement body lists as "the main changes since 1.2": "multiarchitecture support. The standard Linux-2.0 kernel directly supports both intel x86 (and clones) and Digital Alpha machines" and "multiprocessor support."
+- Explanation: The two headline features are confirmed verbatim and are the first two listed. I did not locate the exact sentence "the version number jump from 1.2 -> 2.0 is due to the first two major conceptual changes" in the portion of the message I read (the body was truncated past the feature list). The substance is sound; the specific quoted sentence is unconfirmed.
+- Suggested evidence: Read the full announcement body to confirm that exact sentence.
+
+**R8 — Git created 2005 after BitKeeper free status revoked (April 2005)**
+- Comparison status: REFERENCE_NOT_VERIFIED (LINUX-004, UNVERIFIED)
+- Verdict: **VERIFIED**
+- Evidence: Pro Git ("A Short History of Git") verbatim: "In 2005, the relationship between the community that developed the Linux kernel and the commercial company that developed BitKeeper broke down, and the tool's free-of-charge status was revoked. This prompted the Linux development community (and in particular Linus Torvalds…) to develop their own tool." LWN 145194: "On April 5, 2005, it was announced that BitMover would 'focus exclusively' on its commercial BitKeeper offering and withdraw the free-beer client."
+- Explanation: Quote and causal framing confirmed; the report's nuance (proprietary-but-free-for-open-source, licensing dispute) is well supported.
+
+**R9 — First git commit dated 7 April 2005**
+- Comparison status: NO_REFERENCE
+- Verdict: **VERIFIED**
+- Evidence: GitHub API for commit e83c5163316f… — author Linus Torvalds, date "2005-04-07T22:13:13Z", message "Initial revision of \"git\", the information manager from hell".
+- Explanation: Exact match.
+
+**R10 — 2.6.12-rc3 prepatch, entirely git-managed, "within two weeks" of the 5 Apr withdrawal**
+- Comparison status: NO_REFERENCE
+- Verdict: **PARTIALLY VERIFIED — minor inaccuracy**
+- Evidence: LWN 145194: "On April 20, fifteen days after the withdrawal of BitKeeper, the 2.6.12-rc3 kernel prepatch, done entirely with git, was released."
+- Explanation: The source says **fifteen days** (April 20). "Within two weeks" implies ≤14 days, so the report slightly understates the interval and mildly contradicts its own source. The qualitative point (git was managing real kernel prepatches almost immediately) is correct.
+- Suggested correction: Change "within two weeks" to "within about two weeks (fifteen days, by April 20)" or "fifteen days."
+
+**R11 — LINUX-003 ("3.0 dated 22 July 2011") does not match upstream (tag 21 Jul 2011 −0700)**
+- Comparison status: REFERENCE_NOT_VERIFIED (LINUX-003, UNVERIFIED)
+- Verdict: **PARTIALLY VERIFIED — the baseline is NOT actually wrong; the report's characterization is overstated**
+- Evidence: Googlesource v3.0 tag — author "Thu Jul 21 19:17:23 2011 -0700". That is **22 July 2011 02:17 UTC**.
+- Explanation: The report's underlying data is correct, but its framing is self-contradictory: it labels LINUX-003 as "appears incorrect (or at least misleading)" while simultaneously conceding the release is "22 July 2011 in UTC." Since the dataset says "22 July 2011" with no timezone, that value is a legitimate UTC reading, not an error. At most this is a timezone-ambiguity note, not a dataset mistake. Calling the record "should not be trusted as stated" overstates the problem.
+- Suggested correction: Reframe as a timezone ambiguity (21 July local / 22 July UTC), both defensible, rather than asserting the baseline is incorrect.
+
+## Source Checks
+
+- All 11 reachable sources returned HTTP 200 / valid API data and are relevant to the claims they support. None were inaccessible, fabricated, or misrepresented in the quotations I could verify.
+- Source 7 (BLU c.o.l.a archive): accurately quoted, but contains the "Sat, 09 Jun 1996" day-of-week artifact noted under R6. Not a researcher fault; worth awareness.
+- Not fetched by me: the Torvalds "LINUX's History" retrospective (R2) and the secondary "best thing I ever did" quote (the report itself flags the latter as secondary/unverified). No source was claimed-checked that I could not reach.
+
+## Ground-truth Dataset Checks
+
+- Coverage: Only four seed records (LINUX-001/002/003/004), all status UNVERIFIED. Two of the report's five chosen milestones (1991 announcement, GPL relicense) have no dataset coverage; the report correctly uses empty `reference_ids` for them. This is a dataset coverage gap, not a research failure.
+- LINUX-001 (1.0 = 14 Mar 1994): independently confirmed correct. Baseline label UNVERIFIED understates reality; the fact is accurate.
+- LINUX-002 (2.0 = 9 Jun 1996): independently confirmed correct.
+- LINUX-004 (Git origin): independently confirmed correct; the report's added nuance is an improvement, not a contradiction.
+- LINUX-003 (3.0 = 22 Jul 2011): **defensible as a UTC date**, contrary to the report's "appears incorrect" framing. If the dataset is meant to record local release date, it could be clarified to "21 July 2011 (US Pacific) / 22 July UTC," but it is not a factual error as written. Recommend the Analyst reconcile the report's claim with this.
+- No unknown reference IDs appeared; the ledger's ID usage is internally consistent with the dataset.
+
+## Missing or Conflicting Evidence
+
+- R10 conflicts with its own source (fifteen days vs "within two weeks").
+- R11 internally conflicts (flags the baseline as wrong while conceding it is right in UTC).
+- R2 and the "best thing I ever did" quote rest on sources not independently fetched; the latter is already labeled secondary by the report.
+- The exact 2.0 "version number jump" quote (R7) was not located in the fetched message body.
+
+## Priority Issues
+
+1. **R11 / LINUX-003 mischaracterization (highest):** The report asserts the baseline date is incorrect/untrustworthy, but 22 July 2011 is a valid UTC reading of the 21 Jul −0700 tag. This is the only place the report claims to have found a dataset error, and that claim is overstated. Fix the framing to a timezone ambiguity.
+2. **R10 numeric inaccuracy:** "within two weeks" contradicts the cited "fifteen days." Small but it misstates a figure traceable to the source.
+3. **R7 unverified direct quote:** Confirm the "version number jump from 1.2 -> 2.0" sentence against the full announcement before presenting it as a verbatim quotation.
+4. **R2 source not independently confirmed:** Fetch the retrospective/0.02 announcement to close the loop on the "first version announced as usable" wording.
+
+## Verifier Self-Check
+
+- Claims were assessed against independently fetched evidence (primary sources and APIs), not against the Researcher's summaries alone.
+- No verification was invented; where I did not or could not fetch a source (R2, the "best thing I ever did" quote, the full R7 quote), I said so explicitly and marked those claims PARTIALLY VERIFIED or noted the gap rather than asserting a check I did not perform.
+- False/overstated claims were distinguished from unsupported ones: R10 is a minor inaccuracy against its source; R11 is an overstated characterization of a correct baseline; R2/R7-quote are unconfirmed-but-plausible, not contradicted.
+- The assessment is independent of both the Researcher's stated confidence and the baseline's UNVERIFIED labels: I treated UNVERIFIED records as needing independent checking, and three of the four turned out factually correct on inspection, while the report's one "error" claim against the baseline did not hold up.

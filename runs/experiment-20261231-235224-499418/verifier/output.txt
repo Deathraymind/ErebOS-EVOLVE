@@ -1,0 +1,90 @@
+I'll verify the report's claims independently. Let me first check the cited sources and verify key facts against the record.
+
+Sources are reachable. Let me verify the specific quotes against the Wikipedia pages and check the OLS PDF content.
+
+Key dates confirmed on Wikipedia. Now let me check the OLS PDF for the 2.6 claim and examine the report's claim-ledger discrepancy.
+
+Verified what I can. The OLS PDF (line 279) literally reads "Linux 2.6 released in December 2003", confirming that quote. I now have enough to write the verification report.
+
+# Verification Report
+
+## Overall Assessment
+
+**PASS WITH ISSUES.** The five headline milestone facts (0.01 in Sept 1991, GPL in 1992, 1.0 in March 1994, 2.0 + SMP in 1996, 2.6 in Dec 2003) are independently confirmed and the cited quotes mostly match their sources. However, the report contains several **anachronistic or overstated technical details**, a few **citation-precision gaps** (exact dates/license version not supported by the quoted source), and one **serious data-integrity problem**: the deterministic comparison was run against a 12-claim ledger that does not match the 5-claim ledger in the report I was given. That mismatch needs the Analyst's attention.
+
+## Claim Checks
+
+**C1 — Linux 0.01 released 17 September 1991**
+- Ground-truth: R1 = NO_REFERENCE (outside dataset; not proof of falsity).
+- Verdict: **VERIFIED**
+- Evidence: *History of Linux* ("Version 0.01 is released publicly on 17 September") and *Linux kernel version history* (table: "0.01 17 September 1991 i386 support"), both fetched and read directly.
+- Note: The ledger attributes this quote to the `version_history` URL, but the exact wording actually appears on the `History_of_Linux` page. The date is right; the citation is pointed at the wrong one of the two pages.
+
+**C2 — "First version was released to the comp.os.minix newsgroup"**
+- Verdict: **CONTRADICTED / MISLEADING**
+- Evidence: *History of Linux* — the only comp.os.minix mention near creation is Torvalds requesting POSIX docs, not a release of 0.01. 0.01 was uploaded to the FTP server (ftp.funet.fi); comp.os.minix is where the *announcements* were posted, not where the code was "released."
+- Correction: Say the 0.01 source was made available via FTP and that Torvalds announced the project on comp.os.minix; don't equate the two.
+
+**C3 — GPL adopted "February 1992," described as "switching to GPLv2"**
+- Ground-truth: R3 = NO_REFERENCE.
+- Verdict: **PARTIALLY VERIFIED**
+- Evidence: *History of Linux* says only "1992: The Linux kernel is relicensed under the GNU GPL." (Note the ledger quote adds a leading "In", which isn't in the source — trivial but it's a slightly altered quote.)
+- The year is supported. **"February 1992" and "GPLv2" are not supported by the cited source.** The relicense is normally tied to the 0.12 release notes (~early 1992), and the source does not specify February or the GPL version. Mark the month and the "GPLv2" specificity as insufficiently supported.
+
+**C4 — Linux 1.0 released "March 14, 1994," with TCP/IP, loadable modules, virtual memory**
+- Ground-truth: R4 = REFERENCE_NOT_VERIFIED (LINUX-001, UNVERIFIED).
+- Verdict: **PARTIALLY VERIFIED**
+- Evidence: *version history* says "version 1.0.0 of the kernel was released on March 1994" — the quote matches but supports only "March 1994," **not the exact day "14."** The day is the accepted real date (and the baseline record LINUX-001 even states "14 March 1994"), but the *cited source* doesn't back it.
+- "loadable kernel modules" in **1.0 is overstated** — module loading (insmod/modprobe) is normally attributed to the 1.2 series (1995) and later, not 1.0. No cited source supports this detail. TCP/IP networking and virtual memory are reasonable.
+- Correction: Either cite a source giving "14 March 1994" (e.g., kernel git tag) or drop the day; remove or re-source the "loadable kernel modules" attribution.
+
+**C5 — Linux 2.0 released June 1996 with SMP; "spinlocks and per-CPU data structures"**
+- Ground-truth: R5 = REFERENCE_NOT_VERIFIED (LINUX-002, UNVERIFIED).
+- Verdict: **PARTIALLY VERIFIED**
+- Evidence: *History of Linux* confirms "1996: Version 2.0 ... symmetric multiprocessing (SMP)." SMP and the 1996 year are supported. The cited LinuxFoundation PDF was not parsed, but the SMP fact is independently confirmed.
+- **"spinlocks for synchronization and per-CPU data structures" is anachronistic/misleading.** Early 2.0 SMP relied on a single coarse Big Kernel Lock; fine-grained spinlocks and per-CPU data came in later series (2.2/2.6). No cited source supports this detail.
+- Correction: Drop or correct the spinlock/per-CPU claim; the honest framing is that 2.0 introduced *initial, coarse-grained* SMP.
+
+**C6 — Linux 2.6 released December 2003; O(1) scheduler, preemption; "foundation for cloud (namespaces/cgroups) and virtualization (KVM)"**
+- Ground-truth: R6 = NO_REFERENCE.
+- Verdict: **PARTIALLY VERIFIED**
+- Evidence: OLS 2011 PDF (`ols2011-masters.pdf`), line 279, reads exactly "Linux 2.6 released in December 2003" — ledger quote **VERIFIED**. The real release date is 17 Dec 2003, consistent with "December 2003." O(1) scheduler and kernel preemption are correct for early 2.6 (caveat: the O(1) scheduler was later replaced by CFS in 2.6.23).
+- **Timing conflation:** namespaces, cgroups (2.6.24, 2008), and KVM (2.6.20, 2007) were merged *years into* the 2.6.x series, not at the Dec 2003 2.6.0 release. Presenting them under the "Release of 2.6 (December 2003)" heading misleads on timing. "Primary development branch for nearly a decade" (2003–2011) is fair.
+- Correction: Clarify these features arrived across the 2.6.x series over 2007–2008, not at launch.
+
+## Source Checks
+
+- All three fetchable sources (both Wikipedia pages + OLS PDF) are **accessible and relevant**; the quotes for 0.01, GPL, 1.0, and 2.6 were located in the cited material (modulo the issues above).
+- The LinuxFoundation 35-Years PDF (SMP quote) was **not independently parsed**; the underlying SMP fact is confirmed elsewhere, so I did not verify the exact wording — marked NOT CHECKED for the quote itself.
+- **Citation-to-page mismatch:** the 0.01 quote is attributed to `version_history` but actually appears on `History_of_Linux`. The GPL quote adds a word ("In") not in the source.
+- **Quote-vs-claim precision gap:** the 1.0 quote supports "March 1994" but the report states "March 14"; the GPL quote supports "1992" but the report states "February 1992" and "GPLv2."
+
+## Ground-truth Dataset Checks
+
+- Comparison is identifier/status matching only (`semantic_verification_performed: false`) — treated as triage, per rules.
+- **Coverage mismatch (priority):** the comparison enumerates 12 claims (R1–R12) including BitKeeper adoption (R8), Git creation 2005 (R9), Linux 3.0 (R10), Linux 6.12 PREEMPT_RT (R11), and 100% TOP500 by 2017 (R12) — **none of which appear in the 5-claim report/ledger I was asked to verify.** The comparison appears to have run against a different/fuller artifact than this report. I did not verify R2, R7–R12 since they aren't in the report; the Analyst must reconcile which ledger is authoritative.
+- **Incorrect reference mapping:** R8 (BitKeeper adopted 4 Feb 2002) is mapped to LINUX-004, whose `reference_claim` is about *Git* being created in 2005. The reference does not cover the BitKeeper-adoption claim — a mapping error in the dataset, not evidence about the claim.
+- **Baseline records marked UNVERIFIED that are actually correct:** LINUX-001 (1.0 = 14 March 1994) and LINUX-002 (2.0 = 9 June 1996) are accurate, well-documented dates but carry UNVERIFIED status. Per rules I do not treat UNVERIFIED as confirmed — but the baseline itself looks like it needs these records reviewed and promoted. Notably, the baseline's "14 March 1994" is *more precise* than the Wikipedia source the report cited.
+- `claims_with_verified_reference_ids: 0` and 7 NO_REFERENCE claims reflect dataset gaps, not research failure. My independent checks verified facts the dataset could not.
+
+## Missing or Conflicting Evidence
+
+- Report lacks a citation for the exact 1.0 day (14th) and for the 2.0 exact date (9 June 1996).
+- Report's 2.6 feature list (cgroups/namespaces/KVM) has no citation and needs per-feature version/year sourcing.
+- Conflict between report ("February 1992," "GPLv2") and cited source ("1992," GPL unspecified).
+
+## Priority Issues
+
+1. **Ledger/report mismatch** — the 12-claim comparison does not correspond to the 5-claim report. Reconcile before trusting any triage counts.
+2. **Anachronistic technical details** — 2.0 "spinlocks/per-CPU" and 1.0 "loadable kernel modules" are overstated/incorrect and unsourced.
+3. **2.6 timing conflation** — cgroups/namespaces/KVM presented as Dec-2003 features; they arrived in 2007–2008.
+4. **Citation-precision gaps** — exact 1.0 day and "February 1992 / GPLv2" not supported by cited sources.
+5. **Dataset defects** — wrong reference mapping on R8; correct-but-UNVERIFIED baseline records (LINUX-001/002).
+6. **Minor mis-citations** — 0.01 quote attributed to wrong page; altered GPL quote.
+
+## Verifier Self-Check
+
+- Claims were assessed against directly fetched evidence (both Wikipedia pages read; OLS PDF extracted and the 2.6 quote located verbatim); the LinuxFoundation PDF quote was explicitly left NOT CHECKED rather than assumed.
+- No evidence was invented; where I could not confirm wording I said so.
+- False/misleading claims (comp.os.minix "release," 2.0 spinlocks, 1.0 modules) are distinguished from merely insufficiently-supported ones (1.0 exact day, February/GPLv2).
+- The assessment is independent of the Researcher's "No conflicts" ledger and of the baseline's confidence labels: I did not treat UNVERIFIED references as confirmed, nor NO_REFERENCE as false, and I flagged correct facts the baseline left unverified.

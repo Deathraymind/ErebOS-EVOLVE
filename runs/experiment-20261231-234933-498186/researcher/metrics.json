@@ -1,0 +1,23 @@
+{
+  "agent": "researcher",
+  "model": "ocak/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL",
+  "started_at": "2026-12-31T23:51:45.751863+09:00",
+  "finished_at": "2026-12-31T23:51:45.848672+09:00",
+  "duration_seconds": 0.097,
+  "timeout_seconds": 1800,
+  "status": "failed",
+  "exit_code": 1,
+  "model_seconds": 0,
+  "tool_seconds": 0,
+  "effective_tokens_per_second": null,
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "reasoning": 0,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "steps": [],
+  "opencode_session_id": "ses_d336a18e9ffejoGJeCf6WzAEK9",
+  "error": "{\"type\": \"provider.no-route\", \"message\": \"Model unavailable: ocak/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL\"}"
+}

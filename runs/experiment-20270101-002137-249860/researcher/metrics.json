@@ -1,0 +1,72 @@
+{
+  "agent": "researcher",
+  "model": "ocak/gemma-4-12B-it-qat-UD-Q4_K_XL",
+  "started_at": "2027-01-01T00:23:35.170775+09:00",
+  "finished_at": "2027-01-01T00:31:36.727357+09:00",
+  "duration_seconds": 481.557,
+  "timeout_seconds": 1800,
+  "status": "completed",
+  "exit_code": 0,
+  "model_seconds": 478.53,
+  "tool_seconds": 3.0,
+  "effective_tokens_per_second": 74.3,
+  "tokens": {
+    "input": 56341,
+    "output": 35575,
+    "reasoning": 0,
+    "cache_read": 52240,
+    "cache_write": 0
+  },
+  "steps": [
+    {
+      "model_seconds": 347.11,
+      "tool_seconds": 0.0,
+      "prompt_tokens_new": 16854,
+      "prompt_tokens_cached": 0,
+      "generated_tokens": 32000,
+      "effective_tokens_per_second": 92.2
+    },
+    {
+      "model_seconds": 67.81,
+      "tool_seconds": 1.76,
+      "prompt_tokens_new": 16891,
+      "prompt_tokens_cached": 0,
+      "generated_tokens": 2190,
+      "effective_tokens_per_second": 32.3
+    },
+    {
+      "model_seconds": 31.51,
+      "tool_seconds": 0.01,
+      "prompt_tokens_new": 16952,
+      "prompt_tokens_cached": 0,
+      "generated_tokens": 342,
+      "effective_tokens_per_second": 10.9
+    },
+    {
+      "model_seconds": 1.77,
+      "tool_seconds": 0.72,
+      "prompt_tokens_new": 686,
+      "prompt_tokens_cached": 16944,
+      "generated_tokens": 24,
+      "effective_tokens_per_second": 13.6
+    },
+    {
+      "model_seconds": 0.64,
+      "tool_seconds": 0.51,
+      "prompt_tokens_new": 82,
+      "prompt_tokens_cached": 17616,
+      "generated_tokens": 22,
+      "effective_tokens_per_second": 34.2
+    },
+    {
+      "model_seconds": 29.69,
+      "tool_seconds": 0.0,
+      "prompt_tokens_new": 4876,
+      "prompt_tokens_cached": 17680,
+      "generated_tokens": 997,
+      "effective_tokens_per_second": 33.6
+    }
+  ],
+  "opencode_session_id": "ses_d334cf62fffesCFEJDV08xcqdH",
+  "error": null
+}

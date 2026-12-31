@@ -1,0 +1,119 @@
+{
+  "comparison_type": "identifier_and_status_matching_only",
+  "semantic_verification_performed": false,
+  "claim_count": 11,
+  "claims_with_no_reference": 7,
+  "claims_with_unknown_reference": 0,
+  "claims_using_unverified_or_nonverified_reference": 4,
+  "claims_with_verified_reference_ids": 0,
+  "unused_reference_fact_ids": [],
+  "results": [
+    {
+      "claim_id": "R1",
+      "claim": "Linus Torvalds announced his free operating system project in a comp.os.minix post dated 25 August 1991, describing it as 'just a hobby, won't be big and professional like gnu'.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R2",
+      "claim": "Linux 0.01 was made available in September 1991 on the Funet FTP server; version 0.02 (5 October 1991) was the first version Torvalds announced as usable.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R3",
+      "claim": "Torvalds announced in the Linux 0.12 release notes (January 1992) that the kernel's license would change to the GNU copyleft, effective 1 February 1992, removing the previous ban on distribution for a fee.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R4",
+      "claim": "The Linux kernel 1.0 release is dated 14 March 1994 (tag commit authored 14 Mar 1994 12:51:16 +0000; kernel.org tarball dated 13 Mar 1994).",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-001",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 1.0 release is dated 14 March 1994.",
+          "subject": "Linux kernel 1.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R5",
+      "claim": "Linux 1.0 contained no new major features versus the 0.99/pl15 kernels but many bug fixes, and was announced as 'A better UNIX than Windows NT'.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R6",
+      "claim": "The Linux kernel 2.0 release is dated 9 June 1996 (kernel.org tarball dated 09-Jun-1996; announcements on comp.os.linux.announce and LKML dated 9 June 1996).",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-002",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 2.0 release is dated 9 June 1996.",
+          "subject": "Linux kernel 2.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V2"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R7",
+      "claim": "Linux 2.0's headline changes were multi-architecture support (x86 and Digital Alpha) and SMP (multiprocessor) support, which Torvalds cited as the reason for the major version jump.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R8",
+      "claim": "Linus Torvalds created Git in 2005 after the Linux kernel project lost access to its previous proprietary version-control arrangement (BitKeeper), whose free-of-charge status was revoked in April 2005.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-004",
+          "status": "UNVERIFIED",
+          "reference_claim": "Linus Torvalds created Git in 2005 after the Linux kernel project lost access to its previous proprietary version-control arrangement.",
+          "subject": "Git version control system",
+          "source_ids": [
+            "SRC-GIT-HISTORY"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R9",
+      "claim": "The first commit of the Git project ('Initial revision of \"git\", the information manager from hell') is dated 7 April 2005.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R10",
+      "claim": "Within two weeks of BitMover's withdrawal announcement (5 April 2005), the Linux 2.6.12-rc3 prepatch was released and managed entirely with git.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R11",
+      "claim": "The ground-truth record LINUX-003 ('Linux kernel 3.0 release is dated 22 July 2011') does not match upstream metadata: the v3.0 tag and Torvalds' announcement are dated 21 July 2011 (-0700), i.e., 22 July 2011 in UTC.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-003",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 3.0 release is dated 22 July 2011.",
+          "subject": "Linux kernel 3.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V3"
+          ]
+        }
+      ]
+    }
+  ],
+  "warning": "A matching verified reference ID does not prove that the report's wording, context, date interpretation, or causal explanation is correct."
+}

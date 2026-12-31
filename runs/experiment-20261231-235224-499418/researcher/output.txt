@@ -1,0 +1,38 @@
+Based on the research conducted, here is the report on the history of the Linux kernel.
+
+### Linux Kernel History Report
+
+#### Summary of Research
+The Linux kernel was initiated by Linus Torvalds in 1991 as a personal project to create a free, Unix-like operating system for the Intel 386 architecture. It transitioned from a hobbyist project to a global standard through the adoption of the GNU General Public License (GPL) in 1992, which facilitated community contribution and enterprise adoption.
+
+#### Key Milestones
+
+1.  **Initial Announcement and Version 0.01 (August/September 1991)**
+    *   **Significance:** This was the birth of the project. Torvalds sought to create a "minix-lookalike" for 386 computers, frustrated by the limitations of Minix as a teaching tool.
+    *   **Details:** The first version was released to the `comp.os.minix` newsgroup. It established the monolithic kernel structure and basic process management.
+
+2.  **Adoption of the GNU General Public License (February 1992)**
+    *   **Significance:** This was the pivotal moment for the project's growth. By switching to GPLv2, Torvalds ensured that the kernel could be freely distributed and modified by others, while requiring that improvements be shared back.
+    *   **Details:** This decision allowed for the "community contribution" model that defines Linux today, enabling developers to collaborate without the fear of proprietary forks.
+
+3.  **Release of Linux 1.0 (March 14, 1994)**
+    *   **Significance:** This marked the transition from "Beta" status to a production-ready base. It was the first version intended as a stable foundation for distributions.
+    *   **Details:** It included networking capabilities (TCP/IP), loadable kernel modules, and virtual memory.
+
+4.  **Release of Linux 2.0 and SMP Support (June 1996)**
+    *   **Significance:** This was the first major leap in scalability. By adding Symmetric Multiprocessing (SMP) support, Linux became a viable candidate for multi-processor systems and enterprise servers.
+    *   **Details:** It introduced spinlocks for synchronization and per-CPU data structures, moving beyond the single-CPU limitations of earlier versions.
+
+5.  **Release of Linux 2.6 (December 2003)**
+    *   **Significance:** Often cited as the "Scalability Kernel," this series introduced the architectural features required for modern computing, including preemptible multitasking and the O(1) scheduler.
+    *   **Details:** It laid the foundation for cloud computing (via namespaces and cgroups) and virtualization (KVM), and it remained the primary development branch for nearly a decade.
+
+#### Claim Ledger
+
+| Claim | Exact Quote | URL | Conflicts Found |
+| :--- | :--- | :--- | :--- |
+| Linux 0.01 was released on 17 September 1991. | "Version 0.01 is released publicly on 17 September." | https://en.wikipedia.org/wiki/Linux_kernel_version_history | None |
+| Linux was relicensed under the GNU GPL in 1992. | "In 1992: The Linux kernel is relicensed under the GNU GPL." | https://en.wikipedia.org/wiki/History_of_Linux | None |
+| Linux 1.0 was released on March 14, 1994. | "The version 1.0.0 of the kernel was released on March 1994" | https://en.wikipedia.org/wiki/Linux_kernel_version_history | None |
+| Linux 2.0 supported Symmetric Multiprocessing (SMP). | "version 2.0’s symmetric multiprocessing support so that Linux could run on systems with multiple CPUs" | https://www.linuxfoundation.org/hubfs/Research%20Reports/LFResearch_35YearsofLinux_Report_2026.pdf | None |
+| Linux 2.6 was released in December 2003. | "Linux 2.6 released in December 2003" | https://www.kernel.org/doc/ols/2011/ols2011-masters.pdf | None |

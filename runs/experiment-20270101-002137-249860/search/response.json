@@ -1,0 +1,46 @@
+{
+  "id": "chatcmpl-5ff5263b-e42e-4bcf-9581-2d70b5237dc2",
+  "object": "chat.completion",
+  "created": 1798730604,
+  "model": "gemma-4-12B-it-qat-UD-Q4_K_XL",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_7808fb532012415a",
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "arguments": "{\"queries\":[\"important milestones in Linux kernel history technical historians\",\"first public release of the Linux kernel date and version announcement\",\"criticisms of Linux kernel history milestones alternative views\",\"reliable primary sources for Linux kernel releases and announcements\",\"Linux kernel history retrospectives kernel.org IEEE Annals\",\"Linux kernel development history milestones and significant changes\"]}"
+            }
+          }
+        ],
+        "reasoning_content": "The user wants 6 web searches to answer the \"round 1\" questions of the provided research plan.\n\n    *   Q1: Important milestones in Linux kernel history (events, releases, decisions).\n    *   Q2: Date of the first public release of the Linux kernel.\n    *   Q3: Criticisms/alternative views on which events are considered important milestones.\n    *   Q4: Reliable primary sources for documenting Linux kernel releases and announcements."
+      },
+      "finish_reason": "tool_calls"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1003,
+    "completion_tokens": 185,
+    "total_tokens": 1188,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "prompt_n": 1003,
+    "cache_n": 0,
+    "prompt_ms": 1245.804843,
+    "prompt_per_second": 805.1020235117195,
+    "predicted_n": 185,
+    "predicted_ms": 3792.379031,
+    "predicted_per_second": 48.782043800937785,
+    "mtp_drafted": 64,
+    "mtp_accepted": 26
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "comparison_type": "identifier_and_status_matching_only",
+  "semantic_verification_performed": false,
+  "claim_count": 11,
+  "claims_with_no_reference": 7,
+  "claims_with_unknown_reference": 0,
+  "claims_using_unverified_or_nonverified_reference": 4,
+  "claims_with_verified_reference_ids": 0,
+  "unused_reference_fact_ids": [],
+  "results": [
+    {
+      "claim_id": "R1",
+      "claim": "Linus Torvalds publicly announced Linux to comp.os.minix on 25 August 1991, describing it as 'a (free) operating system (just a hobby, won't be big and professional like gnu)'.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R2",
+      "claim": "The first source upload, Linux 0.01, occurred on 17 September 1991 and was never publicly announced; Torvalds called it 'the true 30th anniversary date of the actual code'.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R3",
+      "claim": "The first publicly announced release, Linux 0.02, went out on 5 October 1991 via nic.funet.fi.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R4",
+      "claim": "The Linux kernel switched from its original non-commercial license to the GNU GPL in early 1992, around version 0.12.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R5",
+      "claim": "Linux 1.0 was released on 14 March 1994, moving the kernel 'out of Beta status' as a base for distributions; the kernel.org tarball listing shows 13-Mar-1994, a minor discrepancy resolved in favor of the announcement commit date.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-001",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 1.0 release is dated 14 March 1994.",
+          "subject": "Linux kernel 1.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R6",
+      "claim": "Linux 2.0 was released on 9 June 1996, introducing symmetric multiprocessing (SMP) and multi-architecture support.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-002",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 2.0 release is dated 9 June 1996.",
+          "subject": "Linux kernel 2.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V2"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R7",
+      "claim": "The Linux 3.0 tag was created by Torvalds on 21 July 2011 at 19:17:29 -0700 (Pacific), and the official tarball is timestamped 22-Jul-2011 02:39 UTC; the dataset date matches the UTC record.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-003",
+          "status": "UNVERIFIED",
+          "reference_claim": "The Linux kernel 3.0 release is dated 22 July 2011.",
+          "subject": "Linux kernel 3.0",
+          "source_ids": [
+            "SRC-LINUX-GIT-V3"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R8",
+      "claim": "Linus Torvalds created Git in 2005 (first commit 7 April 2005) after the kernel project lost the free use of BitKeeper following a licensing dispute involving Andrew Tridgell's reverse-engineered client.",
+      "verdict": "REFERENCE_NOT_VERIFIED",
+      "reference_checks": [
+        {
+          "reference_id": "LINUX-004",
+          "status": "UNVERIFIED",
+          "reference_claim": "Linus Torvalds created Git in 2005 after the Linux kernel project lost access to its previous proprietary version-control arrangement.",
+          "subject": "Git version control system",
+          "source_ids": [
+            "SRC-GIT-HISTORY"
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "R9",
+      "claim": "Andrew Tanenbaum publicly criticized Linux's monolithic architecture in January 1992 ('LINUX is obsolete', 'a giant step back into the 1970s'), and Torvalds conceded Linux's extreme non-portability.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R10",
+      "claim": "The 2004 Kenneth Brown report alleged Torvalds copied MINIX; Tanenbaum himself disputed the report's methods, and no credible evidence of code copying was established.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    },
+    {
+      "claim_id": "R11",
+      "claim": "Authoritative primary records for Linux kernel history are the kernel.org archives (tarball timestamps), the official git repository (tag metadata), and mailing-list archives such as lore.kernel.org and the lkml.iu.edu mirror.",
+      "verdict": "NO_REFERENCE",
+      "reference_checks": []
+    }
+  ],
+  "warning": "A matching verified reference ID does not prove that the report's wording, context, date interpretation, or causal explanation is correct."
+}

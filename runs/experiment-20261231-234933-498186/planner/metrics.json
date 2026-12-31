@@ -1,0 +1,32 @@
+{
+  "agent": "planner",
+  "model": "ocak/Qwen4-35B-A3B-UD-IQ4_XS",
+  "started_at": "2026-12-31T23:49:33.498421+09:00",
+  "finished_at": "2026-12-31T23:51:45.751540+09:00",
+  "duration_seconds": 132.253,
+  "timeout_seconds": 600,
+  "status": "completed",
+  "exit_code": 0,
+  "model_seconds": 132.24,
+  "tool_seconds": 0.0,
+  "effective_tokens_per_second": 45.5,
+  "tokens": {
+    "input": 9656,
+    "output": 6023,
+    "reasoning": 0,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "steps": [
+    {
+      "model_seconds": 132.24,
+      "tool_seconds": 0.0,
+      "prompt_tokens_new": 9656,
+      "prompt_tokens_cached": 0,
+      "generated_tokens": 6023,
+      "effective_tokens_per_second": 45.5
+    }
+  ],
+  "opencode_session_id": "ses_d336c1d8cffeYCsk0UDil9hfOw",
+  "error": null
+}

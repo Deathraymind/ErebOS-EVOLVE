@@ -1,0 +1,67 @@
+{
+  "task": "Research the history of the Linux kernel, identify five important milestones, explain why each was significant, and include reliable source references.",
+  "assumptions": [
+    "The 'Linux kernel' means the mainline Linux kernel project itself, not Linux distributions or user-space tooling.",
+    "'Five important milestones' means the five most widely recognized turning points; the specific five are not chosen here, since the Planner must not pick items from memory. Round 1 finds candidates and later rounds justify and source them.",
+    "Time range covers the kernel's origins in the early 1990s through the present.",
+    "'Reliable source references' means primary sources (original announcements, kernel.org, release notes) or authoritative secondary sources (major technical press, historical accounts)."
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "round": 1,
+      "question": "Which events or releases in the history of the Linux kernel are most frequently cited by historians and technical writers as important milestones?",
+      "best_source": "Retrospective and historical articles from authoritative outlets such as kernel.org, the Linux Foundation, LWN, IEEE Annals, or major technical press.",
+      "done_when": "A named list of candidate milestone events, each with a date and at least one source that cites it as significant.",
+      "depends_on": []
+    },
+    {
+      "id": "Q2",
+      "round": 1,
+      "question": "When was the first public release of the Linux kernel announced?",
+      "best_source": "Primary source: the original announcement in a mailing-list or news archive, or the official kernel.org history page.",
+      "done_when": "A specific date confirmed by a primary source (the original announcement or an official history page).",
+      "depends_on": []
+    },
+    {
+      "id": "Q3",
+      "round": 1,
+      "question": "What circumstances and motivations led to the creation of the Linux kernel?",
+      "best_source": "Historical accounts, interviews with the creator, and contemporaneous documentation from the early 1990s.",
+      "done_when": "A sourced account explaining why and how the Linux kernel project began.",
+      "depends_on": []
+    },
+    {
+      "id": "Q4",
+      "round": 1,
+      "question": "What criticisms or alternative views exist of the conventional narrative about which events are the most important milestones in Linux kernel history?",
+      "best_source": "Critical essays, developer discussions, and historical analyses that challenge or revise the standard milestone story.",
+      "done_when": "Documented disagreement or alternative rankings of Linux kernel milestones, with sources.",
+      "depends_on": []
+    },
+    {
+      "id": "Q5",
+      "round": 2,
+      "question": "Why is {milestone from Q1} considered significant, and what concrete technical or community changes followed it?",
+      "best_source": "Technical documentation, release notes, and contemporaneous coverage explaining the impact of {milestone}.",
+      "done_when": "For each milestone, a sourced explanation of what changed and why it mattered.",
+      "depends_on": ["Q1"]
+    },
+    {
+      "id": "Q6",
+      "round": 2,
+      "question": "What is the earliest reliable record of {milestone from Q1}, and who published it?",
+      "best_source": "Archives such as mailing-list archives, kernel.org, or the Wayback Machine; published records with verifiable dates.",
+      "done_when": "For each milestone, the earliest reliable record identified with a citation.",
+      "depends_on": ["Q1"]
+    },
+    {
+      "id": "Q7",
+      "round": 2,
+      "question": "Do sources disagree about the date or importance of {milestone from Q1}?",
+      "best_source": "Sources that dispute the date or significance of {milestone}, including forums, alternative historical accounts, and critical analyses.",
+      "done_when": "For each milestone, whether sources conflict, with citations on both sides.",
+      "depends_on": ["Q1", "Q4"]
+    }
+  ]
+}

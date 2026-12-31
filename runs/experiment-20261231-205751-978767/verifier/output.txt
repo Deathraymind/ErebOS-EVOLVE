@@ -1,0 +1,102 @@
+I'll verify this report independently. Let me first inspect the local ground-truth dataset and then check the factual claims against sources.
+
+Let me read the ground-truth dataset and sources to do the dataset checks, then verify the factual claims.
+
+Now let me verify the factual claims against sources on the web.
+
+Let me verify the 2.0 release claim and test whether the dataset's git-tag source URLs actually resolve.
+
+Let me confirm whether the mainline `torvalds/linux` repo actually contains v1.0/v2.0/v3.0 tags (the dataset's cited sources point there).
+
+I've verified all claims against independent primary and secondary sources, and confirmed a real defect in the ground-truth dataset. Here's my report.
+
+# Verification Report
+
+## Overall Assessment
+**PASS WITH ISSUES.** Every important factual claim in the report (R1–R8) checks out against independent sources — primary artifacts where I could reach them (release announcements, kernel.org tarball archive timestamps, LKML/newsgroup posts, the 0.12 release notes). The report is unusually careful: it hedges the genuinely contested points (Linux's "birthday," the BitKeeper licensing wording) instead of overstating them, and it honestly flags what it did not inspect.
+
+Two issues keep it from a clean PASS:
+1. The **ground-truth dataset itself is defective**: the primary sources it cites for LINUX-001 and LINUX-002 (v1.0/v2.0 tags in `torvalds/linux.git`) do not exist, because that repository's history begins at 2.6.12-rc2 (2005) — which is the report's own claim R7. The dates are right; the cited evidence is not. The report should have caught this but instead attributed the failure to a bot-block and concluded "No record needed correction."
+2. A minor sourcing-precision point on the GPLv2 wording (R3) — substantively correct, but the primary source is less specific than the report implies.
+
+## Claim Checks
+
+**R1 — 25 Aug 1991 comp.os.minix announcement, "just a hobby" quote**
+- Ground-truth status: NO_REFERENCE (not in dataset)
+- Verdict: **VERIFIED**
+- Evidence: Wikipedia *History of Linux* chronology ("publicly announced on 25 August"); the quote is the canonical, widely-reproduced text.
+- Explanation: Date, newsgroup, and quote all match. The report correctly notes 25 August is the *announcement*, not a release.
+
+**R2 — 0.01 on FUNET FTP, 17 Sep 1991; Ari Lemmke named the directory "linux"; Torvalds's name "Freax"**
+- Ground-truth status: NO_REFERENCE
+- Verdict: **VERIFIED** (one small imprecision)
+- Evidence: Wikipedia *History of Linux*; Lars Wirzenius (LWN); aeb.win.tue.nl (Torvalds's own FAQ text on the Freax/`arl` naming); Torvalds's 2021 "30 years since 0.01" confirmation of 17 Sep.
+- Explanation: All substantively correct. Nuance: sources give the directory as `/pub/OS/Linux` on `nic.funet.fi`/`ftp.funet.fi`, and Ari Lemmke is usually placed at Helsinki University of **Technology** (HUT), not the University of Helsinki (where Torvalds studied). The report doesn't misstate Lemmke's affiliation, so this is only worth noting.
+
+**R3 — 0.12 (Jan 1992, effective 1 Feb 1992) switched from self-drafted license to GNU GPL v2**
+- Ground-truth status: NO_REFERENCE
+- Verdict: **PARTIALLY VERIFIED**
+- Evidence: Linux 0.12 RELNOTES (primary): "the GNU copyleft takes effect as of the first of February"; prior license had the "you may not distribute it for money" clause. Wikipedia *Linux kernel*: "version 0.12 ... adopted the GNU General Public License version 2 (GPLv2) ... GPL took effect as of 1 February 1992."
+- Explanation: The date, the effective date, and the move away from the no-commercial self-drafted license are all solidly confirmed. The one imprecision: the 0.12 release notes say "GNU copyleft / GNU copyright" generically — they do **not** say "version 2." The "version 2" label is a correct downstream identification (GPLv2 had shipped in June 1991 and is what the kernel settled on), but attributing the explicit "version 2" wording to the 0.12 announcement slightly overstates the primary source.
+- Suggested correction: Phrase as "adopted the GNU GPL (the version then current, GPLv2)" or cite Wikipedia rather than implying the release notes named v2.
+
+**R4 — 1.0 dated 14 Mar 1994, ~176,250 lines**
+- Ground-truth status: REFERENCE_NOT_VERIFIED (LINUX-001, status UNVERIFIED)
+- Verdict: **VERIFIED**
+- Evidence: Torvalds's "Linux 1.0" announcement (krsaborio archive + Google Groups), dated 14 Mar 1994 12:51:16 GMT; the v1.0 tag in Nicolas Pitre's archive repo carries the same author timestamp; line count 176,250 corroborated by aeb.win.tue.nl's size table, an academic OS text, Tom's Hardware, and others.
+- Explanation: Date and line count both confirmed by multiple independent sources, including the primary announcement. Coverage note below re: the dataset's broken source link.
+
+**R5 — 2.0 dated 9 Jun 1996, headline feature SMP**
+- Ground-truth status: REFERENCE_NOT_VERIFIED (LINUX-002, status UNVERIFIED)
+- Verdict: **VERIFIED**
+- Evidence: Torvalds's "Linux v2.0 released" announcement on comp.os.linux.announce, dated 9 Jun 1996; kernel.org `/pub/linux/kernel/v2.0/` tarballs timestamped 09-Jun-1996; LWN "This week in Linux history," Linux Journal, USENIX'97 summary, SMP-HOWTO all confirm 2.0 introduced SMP.
+- Explanation: Fully supported. Minor context: 2.0's announcement lists *multi-architecture* (Alpha) support alongside SMP as the two conceptual changes driving the 1.2→2.0 jump; calling SMP "the headline feature" is defensible but not the whole story. Not an error.
+
+**R6 — kernel used proprietary BitKeeper from 2002 under a free community license**
+- Ground-truth status: NO_REFERENCE
+- Verdict: **VERIFIED**
+- Evidence: Graphite/readpipe history ("his decision to use the tool internally for Linux in 2002"); GitHub "Git turns 20" Q&A (free for open-source use, commercial product by Larry McVoy).
+- Explanation: Confirmed.
+
+**R7 — Torvalds created Git April 2005 after the BitKeeper dispute; kernel git history begins at 2.6.12-rc2**
+- Ground-truth status: REFERENCE_NOT_VERIFIED (LINUX-004, status UNVERIFIED)
+- Verdict: **VERIFIED**
+- Evidence: First Git commit 7 Apr 2005 (GitHub/GitLab 20-year retrospectives; Torvalds's own LKML statement "self-hosting since April 7, 2005"); start ~3 Apr tied to the last BK release / 2.6.12-rc2 (Daniel Barkalow LKML thread, Graphite); 2.6.12-rc2 commit `1da177e4` is the base of `torvalds/linux` history (GitHub; LWN confirming the repo starts from a clean 2.6.12-rc2 slate); SourcePuller/Tridgell reverse-engineering trigger confirmed (GitHub Q&A, kernel.org GitHistory wiki, Hackaday).
+- Explanation: All sub-claims verified, including the "3 April start / 7 April self-hosting / 2.6.12-rc2 history root" chain. The report's hedge on the precise BitKeeper licensing wording is appropriate and matches how the sources themselves treat it ("withdrawn" vs. "revoked for cause").
+
+**R8 — 3.0 dated 22 Jul 2011, essentially a renumbering of 2.6.40**
+- Ground-truth status: REFERENCE_NOT_VERIFIED (LINUX-003, status UNVERIFIED)
+- Verdict: **VERIFIED**
+- Evidence: `torvalds/linux` tag `v3.0` exists (GitHub API 200; tag commit `02f8c6aee8df`, 2011-07-22 per the companion report); LWN article on the 3.0 renumbering rationale; widely documented that 3.0 followed 2.6.39 and dropped the "2.6." prefix.
+- Explanation: Confirmed. The report's judgment to exclude 3.0 from its top-five is an editorial call, not a factual claim.
+
+## Source Checks
+- **git.kernel.org tag pages (SRC-LINUX-GIT-V1/V2/V3)**: All three returned an Anubis "Making sure you're not a bot!" interstitial (HTTP 200 but no content) when I fetched them, so I could not read the tag metadata directly — same limitation the report reported. I verified release dates through other primary artifacts instead.
+- **Report's own sources (1–7)**: The citations I could reach (0.12 release notes, 1.0 announcement, 2.0 announcement, kernel.org archives, LWN, GitHub history) say what the report claims. I did not independently re-open the CMU, Computerworld, or Hackaday pages line-by-line, but their claims are redundantly corroborated by the primary sources above. No source appeared misrepresented.
+
+## Ground-truth Dataset Checks
+This is where the real problems are, and they are in the **baseline**, not the report:
+
+- **LINUX-001 source is broken.** `SRC-LINUX-GIT-V1` points to `torvalds/linux.git/tag/?h=v1.0`. The GitHub API returns **404 Not Found** for tag `v1.0` in `torvalds/linux`. That tag cannot exist in the mainline repo because its history starts at 2.6.12-rc2 (2005) — the report's own R7. The *fact* (14 Mar 1994) is correct, but it is sourced to a nonexistent artifact. Correct source would be a historical-import repo (e.g. Nicolas Pitre's `nico/archive`, which does carry a `v1.0` tag) or the kernel.org tarball archive / announcement.
+- **LINUX-002 source is broken** for the same reason: `v2.0` returns **404** in `torvalds/linux`. Date (9 Jun 1996) correct; cited source nonexistent. Use the kernel.org `v2.0` archive or the 9 Jun 1996 announcement.
+- **LINUX-003 source is valid**: `v3.0` returns **200** in `torvalds/linux`. Fact and source both fine.
+- **LINUX-004** wording is appropriately cautious ("lost access to its previous proprietary version-control arrangement") and matches the git-scm.com account; no correction needed, and the report handled its nuance well.
+- **Baseline status labels**: all four records are `status: unverified` with `last_reviewed: null`. The dates are in fact correct and independently corroborable, but the records should not be promoted to `verified` until the two broken source links are repaired, because the schema's whole point is that a fact is only as good as its cited source.
+- **Report's claim that "No record needed correction" is too generous.** The *claim text* of each record is accurate, but LINUX-001 and LINUX-002's `source_ids` are wrong. A cross-check that treats the dataset as fallible should have flagged the sources, not just the claim strings.
+
+## Missing or Conflicting Evidence
+- **1.0 release date vs. tarball timestamp**: The announcement is 14 Mar 1994; some archives timestamp the tarball 13 Mar. The report's 14 Mar (announcement-based) is the conventional and defensible date; no conflict that affects the claim.
+- **SMP vs. multi-architecture in 2.0**: Torvalds's own 2.0 announcement foregrounds *both* SMP and Alpha/multi-arch support as the reasons for the major-version bump. The report's framing of SMP as the single "headline feature" omits the multi-architecture half. Minor missing context, not an error.
+- No contradictions found between the report and the evidence.
+
+## Priority Issues
+1. **Dataset: LINUX-001 and LINUX-002 cite tag URLs that 404 in `torvalds/linux`** (confirmed via GitHub API). Repair the `source_ids` to point at a repo/archive that actually contains pre-2005 releases. (Highest priority — it's a reproducible baseline defect.)
+2. **Report overclaims the dataset is clean** ("No record needed correction"); it should have surfaced the broken source references rather than attributing the gap solely to a bot-block.
+3. **R3 wording**: attributing the explicit "GPL version 2" to the 0.12 release notes slightly overstates the primary source, which says "GNU copyleft" generically. Re-cite or soften.
+4. **R5 context**: note that 2.0 also introduced multi-architecture (Alpha) support alongside SMP.
+
+## Verifier Self-Check
+- Each important claim (R1–R8) was assessed against actual evidence, not the Researcher's summary; I pulled primary artifacts (release notes, announcements, archive timestamps, GitHub API tag lookups) wherever reachable.
+- I did not invent verification: where a source was bot-blocked (git.kernel.org tag pages), I said so and did not claim to have read it; I verified the tag-existence question through the independent GitHub API instead.
+- I distinguished true-but-imprecisely-sourced claims (R3) from fully verified ones, and kept the dataset's `unverified` status labels from influencing my verdicts — I treated the comparison output as triage only, per its own warning that a matching/unverified ID proves nothing about wording.
+- My assessment is independent of both the Researcher's confidence and the baseline's confidence labels: the baseline marked everything `unverified`, yet I found the facts true; and I found a baseline source defect the Researcher implied was clean.

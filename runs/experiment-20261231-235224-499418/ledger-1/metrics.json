@@ -1,0 +1,32 @@
+{
+  "agent": "ledger",
+  "model": "ocak/Qwen4-35B-A3B-UD-IQ4_XS",
+  "started_at": "2026-12-31T23:55:38.808549+09:00",
+  "finished_at": "2026-12-31T23:56:30.872519+09:00",
+  "duration_seconds": 52.064,
+  "timeout_seconds": 600,
+  "status": "completed",
+  "exit_code": 0,
+  "model_seconds": 52.05,
+  "tool_seconds": 0.0,
+  "effective_tokens_per_second": 12.1,
+  "tokens": {
+    "input": 33088,
+    "output": 631,
+    "reasoning": 0,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "steps": [
+    {
+      "model_seconds": 52.05,
+      "tool_seconds": 0.0,
+      "prompt_tokens_new": 33088,
+      "prompt_tokens_cached": 0,
+      "generated_tokens": 631,
+      "effective_tokens_per_second": 12.1
+    }
+  ],
+  "opencode_session_id": "ses_d3367f9fbffe3dw2qApVnbFvvf",
+  "error": null
+}

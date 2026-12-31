@@ -1,0 +1,51 @@
+{
+  "task": "Research the history of the Linux kernel, identify five important milestones, explain why each was significant, and cite reliable sources.",
+  "assumptions": [
+    "The task means the mainline Linux kernel project itself, not distributions or user-space tooling.",
+    "A 'milestone' is an event, release, or announcement widely treated as a turning point, spanning from the kernel's origins to the present.",
+    "The task asks for a curated set of five, so round 1 finds candidates and round 2 supplies the significance and sourcing each needs.",
+    "Reliable sources means primary or authoritative documentation (project records, original announcements, established technical journalism), not personal blogs."
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "round": 1,
+      "question": "Which events in Linux kernel history are most frequently named as important milestones across multiple independent historical accounts?",
+      "best_source": "Multiple independent historical overviews of the Linux kernel, such as kernel.org history pages, LWN.net retrospectives, and published books on Linux history",
+      "done_when": "A dated list of candidate milestones that appears consistently in at least two independent sources",
+      "depends_on": []
+    },
+    {
+      "id": "Q2",
+      "round": 1,
+      "question": "When was the Linux kernel first made publicly available, according to the Linux kernel project's own records or contemporaneous announcements?",
+      "best_source": "The original announcement itself, Linux kernel project records, or contemporaneous reporting from the time of the first release",
+      "done_when": "A specific date for the Linux kernel's first public availability, backed by a primary or contemporaneous source",
+      "depends_on": []
+    },
+    {
+      "id": "Q3",
+      "round": 1,
+      "question": "What criticisms or alternative accounts exist of the conventional story of which Linux kernel events were most important?",
+      "best_source": "Critical retrospectives, developer interviews, mailing-list or conference discussions, or essays that challenge mainstream accounts of Linux kernel history",
+      "done_when": "Specific documented criticisms or alternative milestone claims, each with a source",
+      "depends_on": []
+    },
+    {
+      "id": "Q4",
+      "round": 2,
+      "question": "Why do historians or kernel developers consider {milestone from Q1} significant for the Linux kernel?",
+      "best_source": "Historians' accounts, kernel developer retrospectives, or authoritative technical writing that explains the impact of {milestone}",
+      "done_when": "A sourced explanation of what changed because of {milestone} and why it mattered",
+      "depends_on": ["Q1"]
+    },
+    {
+      "id": "Q5",
+      "round": 2,
+      "question": "What primary or contemporaneous sources document {milestone from Q1} in Linux kernel history?",
+      "best_source": "Primary documentation such as kernel.org release notes, original announcements, changelogs, or contemporaneous technical reporting",
+      "done_when": "At least one reliable primary or contemporaneous source cited for {milestone}",
+      "depends_on": ["Q1"]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+Follow these agent instructions:
+
+Answer ONE question using only pages you open in this session.
+
+1. Your memory is a guess, not evidence. Never put a remembered name, date or
+   number in your first query. Search the question neutrally. Bad: "Linux 2.0
+   released June 9 1996" Good: "Linux 2.0 release announcement date"
+2. Search snippets are leads. Open the page before using it.
+3. Prefer the original source over articles about it.
+4. Once you have a leading answer, run at least one search that would prove it
+   WRONG. Report what you found.
+5. If results are off-topic, change the query. Don't settle.
+6. Stop after 8 searches, or when two independent sources agree.
+
+For each finding return: CLAIM | EXACT QUOTE | URL | CONFLICTS FOUND If you have
+no quote, write NOT FOUND. That is a good answer.
+
+
+Your assigned task:
+
+Research the history of the Linux kernel.
+
+Identify five important milestones.
+Explain why each was significant.
+Include reliable source references.
+
+A planner has split this task into questions; its plan is below. Answer the
+round 1 questions first. Then replace any {placeholders} in the round 2 questions
+with what you found, and answer those. If a question turns out to be a dead end,
+say so in the report and move on.
+
+Use the supplied ground-truth dataset as a reference, but independently
+verify important claims and do not assume the dataset is infallible.
+Include the required structured Claim Ledger in your report.
+
+Your final reply must BE the complete report, including the Claim Ledger. Do not
+save the report to a file and do not reply with a summary of it: only the text of
+your reply is passed on to the next agent.
+
+--- Plan ---
+{
+  "task": "Research the history of the Linux kernel and identify five important milestones, explaining why each was significant with reliable source references.",
+  "assumptions": [
+    "The task concerns the Linux kernel itself (its releases, technical changes, and ecosystem events), not Linux distributions or the broader GNU/Linux ecosystem.",
+    "The five milestones must be selected from candidates found by searching, not fixed in advance by the planner.",
+    "Reliable sources means primary or archival sources (kernel.org, mailing-list archives, original announcements) plus reputable technical journalism such as LWN."
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "round": 1,
+      "question": "Which Linux kernel releases or kernel-history events are most frequently cited by the Linux kernel community, kernel historians, or technical press as important milestones?",
+      "best_source": "Retrospectives on kernel.org, LWN.net, ACM Queue, or interviews and oral histories with kernel developers",
+      "done_when": "A list of candidate milestones, each named by at least two independent sources",
+      "depends_on": []
+    },
+    {
+      "id": "Q2",
+      "round": 1,
+      "question": "What criticisms or disagreements exist about the standard telling of Linux kernel history, such as disputes over which events count as milestones or over credit for key changes?",
+      "best_source": "Critiques, rebuttals, or contested accounts in technical press, developer mailing-list archives, or books on Linux history",
+      "done_when": "At least one documented disagreement or revisionist account with a citable source",
+      "depends_on": []
+    },
+    {
+      "id": "Q3",
+      "round": 1,
+      "question": "What primary or archival sources document Linux kernel release announcements and their dates, such as kernel.org archives, mailing-list announcements, or contemporaneous press coverage?",
+      "best_source": "kernel.org release archives, linux-kernel mailing-list archives, or contemporaneous news coverage",
+      "done_when": "A named set of archives or announcement collections that can be cited for kernel release facts",
+      "depends_on": []
+    },
+    {
+      "id": "Q4",
+      "round": 2,
+      "question": "What is the release date and kernel version number of the Linux kernel milestone {milestone}?",
+      "best_source": "kernel.org release archives or the original announcement located via the archives from Q3",
+      "done_when": "A date and version number for {milestone}, each tied to a primary source",
+      "depends_on": ["Q1", "Q3"]
+    },
+    {
+      "id": "Q5",
+      "round": 2,
+      "question": "Why do technical sources consider the Linux kernel milestone {milestone} significant — what specific technical change, architectural shift, or ecosystem effect did it introduce or enable?",
+      "best_source": "Contemporaneous announcement or release notes for {milestone}, plus retrospective analyses from LWN or kernel developers",
+      "done_when": "For {milestone}, at least one stated reason for its significance backed by a citable source",
+      "depends_on": ["Q1"]
+    },
+    {
+      "id": "Q6",
+      "round": 2,
+      "question": "Which five of the candidate Linux kernel milestones {milestones} are best supported as the most important, given the significance evidence gathered for them and the criticisms of standard Linux-history accounts?",
+      "best_source": "Comparison of the candidate lists and significance evidence from Q1 and Q5 against the disagreements found in Q2",
+      "done_when": "A defensible set of five milestones where each choice is supported by significance evidence and checked against known criticisms",
+      "depends_on": ["Q1", "Q2", "Q5"]
+    }
+  ]
+}
+
+--- Ground-truth reference dataset ---
+{
+  "version": 1,
+  "domain": "linux_history",
+  "facts": [
+    {
+      "id": "LINUX-001",
+      "domain": "linux_history",
+      "subject": "Linux kernel 1.0",
+      "claim": "The Linux kernel 1.0 release is dated 14 March 1994.",
+      "status": "unverified",
+      "source_ids": ["SRC-LINUX-GIT-V1"],
+      "notes": "Seed entry. Inspect the upstream tag metadata and corroborate the public release date before changing status to verified.",
+      "last_reviewed": null
+    },
+    {
+      "id": "LINUX-002",
+      "domain": "linux_history",
+      "subject": "Linux kernel 2.0",
+      "claim": "The Linux kernel 2.0 release is dated 9 June 1996.",
+      "status": "unverified",
+      "source_ids": ["SRC-LINUX-GIT-V2"],
+      "notes": "Seed entry. Inspect the upstream tag metadata and corroborate the public release date before changing status to verified.",
+      "last_reviewed": null
+    },
+    {
+      "id": "LINUX-003",
+      "domain": "linux_history",
+      "subject": "Linux kernel 3.0",
+      "claim": "The Linux kernel 3.0 release is dated 22 July 2011.",
+      "status": "unverified",
+      "source_ids": ["SRC-LINUX-GIT-V3"],
+      "notes": "Seed entry. Inspect the upstream tag metadata and corroborate the public release date before changing status to verified.",
+      "last_reviewed": null
+    },
+    {
+      "id": "LINUX-004",
+      "domain": "linux_history",
+      "subject": "Git version control system",
+      "claim": "Linus Torvalds created Git in 2005 after the Linux kernel project lost access to its previous proprietary version-control arrangement.",
+      "status": "unverified",
+      "source_ids": ["SRC-GIT-HISTORY"],
+      "notes": "Seed entry. Confirm the wording against the Git project's historical account; avoid overstating the precise licensing or commercial details.",
+      "last_reviewed": null
+    }
+  ]
+}

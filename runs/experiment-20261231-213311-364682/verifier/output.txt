@@ -1,0 +1,106 @@
+I'll verify this report independently. Let me check the key factual claims against their cited sources where I can reach them.
+
+All five reachable. Let me extract and check the specific quotes the report relies on.
+
+Quotes check out so far. Let me verify the remaining key sources: the v1.0 announcement commit (the 13-vs-14 March discrepancy), LWN's GPL claim, the Linux Journal 2.0 quote, and the kernel.org v1.0/v3.x tarball listings.
+
+Nearly everything checks out. One quote needs a closer look — the Linux Journal "June 9, 1996 scheduled release date" phrasing wasn't found verbatim. Let me check it.
+
+The SMP quote is in that Linux Journal article, but "June 9, 1996" is not. Let me confirm what date language, if any, the article actually contains.
+
+Let me verify the Tanenbaum quote and the Computing History corroboration, which underpin the report's "critical narrative" claims.
+
+All core claims verified against primary sources. I found one concrete sourcing defect. Here's my report.
+
+# Verification Report
+
+## Overall Assessment
+**PASS WITH ISSUES.** Every dated milestone and nearly every direct quote in the report checks out against the primary sources I independently opened this session (landley.net mirror of the 1991 Usenet posts, the lkml.iu.edu 2021 post, the googlesource git mirror for v1.0 and v3.0 tags, kernel.org tarball listings for v1.0/v2.0/v3.x, LWN, the O'Reilly Tanenbaum-debate text, Computing History, and the GitHub Git-at-20 post). The report's methodology is sound: it flags the v1.0 13-vs-14-March discrepancy and the v3.0 timezone nuance transparently rather than hiding them. The one real defect is a **misattributed quote**: the "scheduled release date is June 9, 1996" wording the claim ledger pins on Linux Journal article/146 is **not in that article**. The date itself is correct and independently sourced from kernel.org, so this is a citation error, not a factual error.
+
+The ground-truth comparison is weak triage here: all four referenced baseline records (LINUX-001…004) are marked UNVERIFIED and zero are verified, yet every one of them matches the primary record. That points to a **stale baseline**, not to problems in the report.
+
+## Claim Checks
+
+**R1 — Aug 25, 1991 announcement, "just a hobby" quote**
+- Comparison: NO_REFERENCE
+- Verdict: **VERIFIED**
+- Evidence: landley.net mirror shows Message-ID `<1991Aug25.205708.9541@klaava.Helsinki.FI>`, "Date: 25 Aug 91 20:57:08 GMT", with the exact "just a hobby, won't be big and professional like gnu" text.
+- The report correctly frames this as an announcement/poll, not a release.
+
+**R2 — 0.01 uploaded Sept 17, 1991, never announced, "true 30th anniversary"**
+- Comparison: NO_REFERENCE
+- Verdict: **VERIFIED**
+- Evidence: lkml.iu.edu 2021 post reads verbatim "0.01 was uploaded Sept 17, 1991", "that 0.01 release was never publicly announced", "in many ways this is the true 30th anniversary date of the actual code." Independently corroborated by Computing History ("This release was never publicly announced").
+
+**R3 — 0.02 first announced release, Oct 5, 1991**
+- Comparison: NO_REFERENCE
+- Verdict: **VERIFIED**
+- Evidence: landley.net shows Message-ID dated "5 Oct 91 05:41:06 GMT", "Do you pine for the nice days of minix-1.1, when men were men…". Computing History confirms "a public release of the Linux kernel, 0.02, on October 5."
+
+**R4 — GPL switch early 1992, around 0.12**
+- Comparison: NO_REFERENCE
+- Verdict: **VERIFIED**
+- Evidence: LWN/Articles/928581 reads "convinced Linus to choose the GNU GPL license instead, in early 1992." The "around 0.12" specific is attributed to Ars Technica (not re-opened this session) but is consistent and well-documented.
+
+**R5 — Linux 1.0 on March 14, 1994, "out of Beta status"**
+- Comparison: REFERENCE_NOT_VERIFIED (LINUX-001 marked UNVERIFIED)
+- Verdict: **VERIFIED**
+- Evidence: googlesource v1.0 announcement commit — author time "Mon Mar 14 12:51:16 1994 +0000" and "This release finally moves Linux out of Beta status and is meant as a base for distributions to build on." kernel.org v1.0 dir shows `linux-1.0.tar.bz2 13-Mar-1994` while the patch files are `14-Mar-1994`. The report's handling (prefer the commit date, note the tarball's normalized 00:00 timestamp) is correct and honest.
+
+**R6 — Linux 2.0 on June 9, 1996; SMP + multi-arch**
+- Comparison: REFERENCE_NOT_VERIFIED (LINUX-002 UNVERIFIED)
+- Verdict: **PARTIALLY VERIFIED** (date and SMP claim verified; one supporting quote misattributed)
+- Evidence: kernel.org v2.0 dir shows `linux-2.0.tar.gz 09-Jun-1996`. Linux Journal article/146 contains the exact SMP quote: "notably the multi-architecture support and the SMP [symmetrical multi-processor] support… enough to warrant a major number bump."
+- **Problem:** the claim ledger also attributes "the scheduled release date is June 9, 1996" to that same LJ URL. That phrase (and any "June" date) does **not appear** in article/146, which is itself dated September 1, 1996. The date is still solid from kernel.org; the LJ quote should be removed or corrected.
+
+**R7 — Linux 3.0 tag July 21, 2011 (PT) / tarball July 22 (UTC)**
+- Comparison: REFERENCE_NOT_VERIFIED (LINUX-003 UNVERIFIED)
+- Verdict: **VERIFIED**
+- Evidence: googlesource v3.0 tag — "Thu Jul 21 19:17:29 2011 -0700", message "Linux 3.0 w00t!". kernel.org v3.x dir — `linux-3.0.tar.gz 22-Jul-2011 02:39`. The report's timezone reconciliation is exactly right.
+
+**R8 — Git created 2005 after BitKeeper free status lost; first commit April 7, 2005**
+- Comparison: REFERENCE_NOT_VERIFIED (LINUX-004 UNVERIFIED)
+- Verdict: **VERIFIED**
+- Evidence: GitHub blog "git-turns-20" — "Exactly twenty years ago, on April 7, 2005, Linus Torvalds made the very first commit… wrote Git in just 10 days after Linux kernel developers lost access to their proprietary tool, BitKeeper, due to licensing disagreements." The report's qualifier ("revocation of free-use status after a licensing dispute, not a lawsuit") is accurate. Note the comparison's claim text mentions "Andrew Tridgell's reverse-engineered client" — that detail is *not* asserted in the report body, so no verification burden there.
+
+**R9 — Tanenbaum's Jan 1992 "LINUX is obsolete" / "giant step back into the 1970s"**
+- Comparison: NO_REFERENCE
+- Verdict: **VERIFIED**
+- Evidence: O'Reilly openbook appa.html — "LINUX is a monolithic style system. This is a giant step back into the 1970s" and frames the debate as "In early 1992."
+
+**R10 — 2004 Kenneth Brown report; Tanenbaum disputed its methods**
+- Comparison: NO_REFERENCE
+- Verdict: **NOT CHECKED** (independently)
+- Evidence: cited sources (linuxinsider, cs.vu.nl/~ast rebuttal) not opened this session. The claim is well-documented historically and I have no reason to doubt it, but I did not independently confirm the two cited URLs resolve to the quoted content. Low priority.
+
+**R11 — Authoritative primary records (kernel.org, git repo, lore/lkml mirrors)**
+- Comparison: NO_REFERENCE
+- Verdict: **VERIFIED**
+- Evidence: I reached and read kernel.org tarball listings, the googlesource git tags, and the lkml.iu.edu mirror directly this session. The report's note that git.kernel.org and lore.kernel.org sit behind anti-bot challenges is plausible and consistent with its use of mirrors; I did not re-test those two.
+
+## Source Checks
+- **linuxjournal.com/article/146** — reachable; contains the SMP quote but **does not contain** the "scheduled release date is June 9, 1996" quote attributed to it in the claim ledger. The article is dated September 1, 1996. This quote is unsupported by the cited source.
+- **git.kernel.org / lore.kernel.org** — not re-tested; the report says both are behind anti-bot challenges and it used the googlesource and lkml.iu.edu mirrors instead. I confirmed those mirrors serve the cited content.
+- **Ars Technica, USENIX'97, OLS 2006 paper, linuxinsider, cs.vu.nl rebuttal, Linux Foundation report** — not opened this session; cited as secondary corroboration. Not independently confirmed, but not load-bearing for the core dated claims.
+
+## Ground-truth Dataset Checks
+- **Baseline appears stale/under-verified.** LINUX-001 (1.0 = 14 Mar 1994), LINUX-002 (2.0 = 9 Jun 1996), LINUX-003 (3.0 = 22 Jul 2011), and LINUX-004 (Git 2005) are all marked UNVERIFIED, yet each matches the primary record I inspected. These baseline records should be promoted to VERIFIED with the primary sources (git commit/tag metadata and kernel.org tarball listings) attached. The report should **not** describe them as confirmed on the strength of the comparison — but my independent checks do confirm the underlying facts.
+- **Coverage gaps.** 7 of 11 claims have no baseline reference at all (R1–R4, R9–R11): the 1991 announcement, 0.01/0.02 dates, the GPL switch, Tanenbaum's dissent, the Brown report, and the primary-records enumeration. None of these being absent means the claim is wrong; they are simply outside the current dataset. Worth adding, especially the 0.01/Sept-17 and 0.02/Oct-5 facts, which are the report's central corrective finding.
+- **LINUX-003 date semantics.** The baseline stores a single date (22 Jul 2011) with no timezone field. The true event spans two calendar dates depending on zone (tag 21 Jul PT, tarball 22 Jul UTC). The baseline should record the zone to avoid future "July 21 vs 22" false conflicts.
+
+## Missing or Conflicting Evidence
+- No material factual conflict found. The only genuine discrepancy (v1.0 tarball 13-Mar vs commit 14-Mar) is surfaced and reasonably resolved by the report.
+- R10 (Kenneth Brown) rests on sources I did not open; treat as unconfirmed pending a source check.
+- The "0.12 / early 1992" GPL version-specificity relies on Ars Technica, not re-verified here; the "early 1992" part is independently confirmed via LWN.
+
+## Priority Issues
+1. **Misattributed Linux Journal quote (R6):** "the scheduled release date is June 9, 1996" is not present in article/146. Remove it or re-source it. The June 9 date remains valid via kernel.org.
+2. **Stale baseline dataset:** all four referenced records are UNVERIFIED despite matching primary sources — the baseline, not the report, needs updating/promotion, and the comparison's zero-verified result should not be read as doubt about the report.
+3. **R10 unconfirmed:** the Kenneth Brown / Tanenbaum-rebuttal claim was not independently checked.
+4. **Baseline coverage + timezone metadata:** add the uncovered 1991/0.01/0.02/GPL/Tanenbaum facts; add a timezone field to the 3.0 record.
+
+## Verifier Self-Check
+- Claims were assessed against evidence I opened myself this session, not against the Researcher's summaries — I pulled and string-matched the actual source text for R1–R9 and R11.
+- No verification was invented: R10 and several secondary corroborating sources are explicitly marked NOT CHECKED rather than assumed correct.
+- False claims were distinguished from unsupported ones: the sole defect (R6's LJ quote) is flagged as a misattributed/unsupported quote, not as a false date — the date is independently VERIFIED.
+- The assessment is independent of both the Researcher's confidence and the baseline's confidence labels: I did not treat UNVERIFIED baseline records as doubt, nor matching dates as proof-by-reference; verdicts rest on the primary sources themselves.

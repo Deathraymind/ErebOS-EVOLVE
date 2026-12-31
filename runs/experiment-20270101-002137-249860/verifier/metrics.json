@@ -1,0 +1,40 @@
+{
+  "agent": "verifier",
+  "model": "claude-agent/claude-opus-4-8",
+  "started_at": "2027-01-01T00:32:18.119666+09:00",
+  "finished_at": "2027-01-01T00:34:19.230872+09:00",
+  "duration_seconds": 121.111,
+  "timeout_seconds": 3600,
+  "status": "completed",
+  "exit_code": 0,
+  "model_seconds": 119.29,
+  "tool_seconds": 1.8,
+  "effective_tokens_per_second": 80.5,
+  "tokens": {
+    "input": 4,
+    "output": 4789,
+    "reasoning": 4816,
+    "cache_read": 34076,
+    "cache_write": 31500
+  },
+  "steps": [
+    {
+      "model_seconds": 49.51,
+      "tool_seconds": 1.8,
+      "prompt_tokens_new": 2,
+      "prompt_tokens_cached": 13471,
+      "generated_tokens": 4124,
+      "effective_tokens_per_second": 83.3
+    },
+    {
+      "model_seconds": 69.78,
+      "tool_seconds": 0.0,
+      "prompt_tokens_new": 2,
+      "prompt_tokens_cached": 20605,
+      "generated_tokens": 5481,
+      "effective_tokens_per_second": 78.5
+    }
+  ],
+  "opencode_session_id": "ses_d3344fb7cfferWnb7T6rVW4nL7",
+  "error": null
+}

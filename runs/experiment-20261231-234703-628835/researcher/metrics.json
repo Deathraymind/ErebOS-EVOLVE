@@ -1,0 +1,23 @@
+{
+  "agent": "researcher",
+  "model": "unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL",
+  "started_at": "2026-12-31T23:48:49.318899+09:00",
+  "finished_at": "2026-12-31T23:48:49.422344+09:00",
+  "duration_seconds": 0.103,
+  "timeout_seconds": 1800,
+  "status": "failed",
+  "exit_code": 1,
+  "model_seconds": 0,
+  "tool_seconds": 0,
+  "effective_tokens_per_second": null,
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "reasoning": 0,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "steps": [],
+  "opencode_session_id": "ses_d336cca16ffeAMYe2ynBVVrvyU",
+  "error": "{\"type\": \"provider.no-route\", \"message\": \"Model unavailable: unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL\"}"
+}

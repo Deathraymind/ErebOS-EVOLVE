@@ -1,0 +1,120 @@
+{
+  "agent": "researcher",
+  "model": "ocak/Qwen4-35B-A3B-UD-IQ4_XS",
+  "started_at": "2026-12-31T21:34:40.086021+09:00",
+  "finished_at": "2026-12-31T21:44:40.870041+09:00",
+  "duration_seconds": 600.784,
+  "timeout_seconds": 1800,
+  "status": "completed",
+  "exit_code": 0,
+  "model_seconds": 584.15,
+  "tool_seconds": 16.6,
+  "effective_tokens_per_second": 47.4,
+  "tokens": {
+    "input": 44378,
+    "output": 27714,
+    "reasoning": 0,
+    "cache_read": 335861,
+    "cache_write": 0
+  },
+  "steps": [
+    {
+      "model_seconds": 67.22,
+      "tool_seconds": 1.68,
+      "prompt_tokens_new": 10844,
+      "prompt_tokens_cached": 0,
+      "generated_tokens": 3362,
+      "effective_tokens_per_second": 50.0
+    },
+    {
+      "model_seconds": 24.11,
+      "tool_seconds": 2.4,
+      "prompt_tokens_new": 8960,
+      "prompt_tokens_cached": 10840,
+      "generated_tokens": 1111,
+      "effective_tokens_per_second": 46.1
+    },
+    {
+      "model_seconds": 47.7,
+      "tool_seconds": 1.14,
+      "prompt_tokens_new": 4604,
+      "prompt_tokens_cached": 19796,
+      "generated_tokens": 2652,
+      "effective_tokens_per_second": 55.6
+    },
+    {
+      "model_seconds": 29.25,
+      "tool_seconds": 2.51,
+      "prompt_tokens_new": 1858,
+      "prompt_tokens_cached": 24396,
+      "generated_tokens": 1752,
+      "effective_tokens_per_second": 59.9
+    },
+    {
+      "model_seconds": 12.75,
+      "tool_seconds": 1.26,
+      "prompt_tokens_new": 1723,
+      "prompt_tokens_cached": 26250,
+      "generated_tokens": 641,
+      "effective_tokens_per_second": 50.3
+    },
+    {
+      "model_seconds": 31.47,
+      "tool_seconds": 2.02,
+      "prompt_tokens_new": 781,
+      "prompt_tokens_cached": 27969,
+      "generated_tokens": 1861,
+      "effective_tokens_per_second": 59.1
+    },
+    {
+      "model_seconds": 62.02,
+      "tool_seconds": 0.39,
+      "prompt_tokens_new": 7708,
+      "prompt_tokens_cached": 28746,
+      "generated_tokens": 2583,
+      "effective_tokens_per_second": 41.6
+    },
+    {
+      "model_seconds": 10.65,
+      "tool_seconds": 0.6,
+      "prompt_tokens_new": 1018,
+      "prompt_tokens_cached": 36450,
+      "generated_tokens": 378,
+      "effective_tokens_per_second": 35.5
+    },
+    {
+      "model_seconds": 14.53,
+      "tool_seconds": 2.11,
+      "prompt_tokens_new": 344,
+      "prompt_tokens_cached": 37846,
+      "generated_tokens": 672,
+      "effective_tokens_per_second": 46.2
+    },
+    {
+      "model_seconds": 16.61,
+      "tool_seconds": 1.92,
+      "prompt_tokens_new": 1308,
+      "prompt_tokens_cached": 38862,
+      "generated_tokens": 692,
+      "effective_tokens_per_second": 41.7
+    },
+    {
+      "model_seconds": 54.43,
+      "tool_seconds": 0.57,
+      "prompt_tokens_new": 4378,
+      "prompt_tokens_cached": 40166,
+      "generated_tokens": 2483,
+      "effective_tokens_per_second": 45.6
+    },
+    {
+      "model_seconds": 213.41,
+      "tool_seconds": 0.0,
+      "prompt_tokens_new": 852,
+      "prompt_tokens_cached": 44540,
+      "generated_tokens": 9527,
+      "effective_tokens_per_second": 44.6
+    }
+  ],
+  "opencode_session_id": "ses_d33e79c66ffeTdMtnC4miLAA15",
+  "error": null
+}

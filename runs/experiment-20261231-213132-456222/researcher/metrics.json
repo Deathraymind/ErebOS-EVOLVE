@@ -1,0 +1,23 @@
+{
+  "agent": "researcher",
+  "model": "ocak/Qwen4-35B-A3B-UD-IQ4_XS",
+  "started_at": "2026-12-31T21:31:32.456459+09:00",
+  "finished_at": "2026-12-31T21:31:38.570793+09:00",
+  "duration_seconds": 6.114,
+  "timeout_seconds": 1800,
+  "status": "interrupted",
+  "exit_code": 143,
+  "model_seconds": 0,
+  "tool_seconds": 0,
+  "effective_tokens_per_second": null,
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "reasoning": 0,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "steps": [],
+  "opencode_session_id": null,
+  "error": "Stopped with Ctrl-C."
+}
